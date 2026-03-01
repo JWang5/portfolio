@@ -5,23 +5,53 @@ interface SkillsCardProps {
   initialX: number;
   initialY: number;
   rotation: number;
+  onPinClick?: () => void;
+  isRestoring?: boolean;
 }
 
 const SkillsCard: React.FC<SkillsCardProps> = ({
   initialX,
   initialY,
   rotation,
+  onPinClick,
+  isRestoring = false,
 }) => {
   return (
     <motion.div
-      drag
-      dragMomentum={true}
-      whileDrag={{ scale: 1.05, cursor: "grabbing", zIndex: 60, rotate: 0 }}
-      whileHover={{ scale: 1.02 }}
-      initial={{ x: initialX, y: initialY, rotate: rotation }}
-      className={`absolute w-80 h-96 bg-white shadow-float p-8 border border-gray-200 cursor-grab paper-noisy`}
+      initial={
+        isRestoring
+          ? {
+              x: initialX,
+              y: initialY + 600,
+              rotate: rotation - 10,
+              opacity: 0,
+            }
+          : { x: initialX, y: initialY, rotate: rotation, opacity: 1 }
+      }
+      animate={{ x: initialX, y: initialY, rotate: rotation, opacity: 1 }}
+      exit={{
+        y: initialY + 800,
+        opacity: 0,
+        scale: 0.8,
+        rotate: 20,
+        transition: { duration: 0.5, ease: "backIn" },
+      }}
+      transition={{ type: "spring", damping: 20, stiffness: 100 }}
+      onPointerDown={(e) => e.stopPropagation()}
+      className={`absolute w-80 h-96 bg-white shadow-float p-8 border border-gray-200 paper-noisy no-pan cursor-default`}
       style={{ zIndex: 30 }}
     >
+      {/* The Pin */}
+      <button
+        onClick={(e) => {
+          e.stopPropagation();
+          onPinClick?.();
+        }}
+        className="absolute -top-6 left-1/2 -translate-x-1/2 w-12 h-12 z-50 cursor-pointer hover:scale-125 transition-transform active:scale-95 text-4xl"
+        title="Unpin Card"
+      >
+        📍
+      </button>
       <div className="flex justify-between items-start mb-6">
         <span className="text-gray-400 font-typewriter text-xs uppercase tracking-widest">
           Index No. 042
@@ -34,7 +64,7 @@ const SkillsCard: React.FC<SkillsCardProps> = ({
       <ul className="space-y-3 font-typewriter text-sm">
         <li className="flex gap-2">
           <span>&gt;</span>
-          <span>Full Stack Developer based in Seattle.</span>
+          <span>Full Stack Developer based in Hamburg.</span>
         </li>
         <li className="flex gap-2">
           <span>&gt;</span>
@@ -43,13 +73,6 @@ const SkillsCard: React.FC<SkillsCardProps> = ({
         <li className="flex gap-2">
           <span>&gt;</span>
           <span>Currently building: The future of web.</span>
-        </li>
-        <li className="flex gap-2 items-center">
-          <span>&gt;</span>
-          <span>Status:</span>
-          <span className="bg-sticky px-2 ml-1 text-ink rounded-sm font-bold">
-            Available
-          </span>
         </li>
       </ul>
 

@@ -1,119 +1,148 @@
 import React from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 
 interface LightboxProps {
-  item: { type: string; id: string; content?: Record<string, unknown> };
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  item: { type: string; id: string; project?: Record<string, any> };
   onClose: () => void;
 }
 
 const Lightbox: React.FC<LightboxProps> = ({ item, onClose }) => {
   return (
-    <AnimatePresence>
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 backdrop-blur-md p-4"
+      style={{ perspective: "1500px" }}
+      onClick={onClose}
+    >
+      {/* The Manila Folder */}
       <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        className="fixed inset-0 z-[100] flex items-center justify-center bg-black/40 backdrop-blur-md p-4"
-        onClick={onClose}
+        initial={{ rotateX: -90, opacity: 0, originX: 0.5, originY: 0.5 }}
+        animate={{ rotateX: 0, opacity: 1 }}
+        exit={{ rotateX: 90, opacity: 0, transition: { duration: 0.3 } }}
+        transition={{ type: "spring", damping: 20, stiffness: 150 }}
+        className="relative w-full max-w-5xl h-[85vh] mt-10"
+        onClick={(e) => e.stopPropagation()}
       >
-        <motion.div
-          initial={{ scale: 0.9, y: 20 }}
-          animate={{ scale: 1, y: 0 }}
-          exit={{ scale: 0.9, y: 20 }}
-          transition={{ type: "spring", damping: 25, stiffness: 300 }}
-          className="relative bg-canvas w-full max-w-4xl max-h-[90vh] overflow-y-auto shadow-2xl rounded-sm p-8 flex flex-col paper-noisy"
-          onClick={(e) => e.stopPropagation()}
+        {/* Folder Tab */}
+        <div
+          className="absolute -top-10 left-12 w-48 h-12 bg-folder rounded-t-xl border-t border-l border-r border-black/10 flex items-center justify-center shadow-inner paper-noisy"
+          style={{ borderBottom: "none", zIndex: -1 }}
         >
-          {/* Tape strip 'X' to close */}
+          <span className="font-stamp text-alert text-lg uppercase tracking-widest rotate-[-2deg]">
+            CONFIDENTIAL
+          </span>
+        </div>
+
+        {/* Main Folder Body */}
+        <div className="w-full h-full bg-folder rounded-lg shadow-2xl p-2 paper-noisy border border-black/10 flex flex-col relative">
+          {/* Close Button (Masking Tape) */}
           <button
             onClick={onClose}
-            className="absolute top-6 right-6 w-12 h-12 flex items-center justify-center hover:scale-110 transition-transform cursor-pointer group z-50"
+            className="absolute -top-4 -right-4 w-24 h-10 flex items-center justify-center tape-strip hover:bg-tape/80 hover:scale-105 transition-transform z-50 rotate-3 cursor-pointer shadow-sm"
+            aria-label="Close"
           >
-            <div className="absolute w-10 h-3 tape-strip rotate-45 group-hover:bg-red-400/50 transition-colors"></div>
-            <div className="absolute w-10 h-3 tape-strip -rotate-45 group-hover:bg-red-400/50 transition-colors"></div>
+            <span className="font-hand text-ink/80 text-xl font-bold select-none">
+              Close
+            </span>
           </button>
 
-          <div className="flex-grow">
-            {item.id === "portfolio-v1" ? (
-              <div className="space-y-6">
-                <h2 className="text-4xl font-sans font-bold">
-                  Portfolio v1{" "}
-                  <span className="font-hand text-blue-500 text-2xl ml-4">
-                    (Legacy)
-                  </span>
-                </h2>
-                <div className="w-full h-64 bg-gray-300 relative overflow-hidden flex items-center justify-center border border-gray-200 shadow-sm">
-                  <span className="font-typewriter text-gray-500">
-                    Image Placeholder
-                  </span>
+          {/* Content Area Inside Folder */}
+          {item.project && (
+            <div className="flex-1 w-full bg-paper shadow-inner rounded p-8 flex flex-col md:flex-row gap-8 overflow-y-auto mix-blend-multiply border border-black/5">
+              {/* Left: Project Image */}
+              <div className="w-full md:w-1/2 flex flex-col pt-4">
+                <div className="relative w-full aspect-square bg-gray-200 shadow-md border-[6px] border-white rotate-[-1deg] overflow-hidden group">
+                  <img
+                    src={item.project.image}
+                    alt={item.project.title}
+                    className="w-full h-full object-cover filter grayscale group-hover:grayscale-0 transition-all duration-500"
+                  />
+                  <div className="absolute top-0 right-0 w-12 h-4 tape-strip rotate-[15deg] translate-x-2 -translate-y-1"></div>
                 </div>
-                <div className="grid grid-cols-3 gap-8 text-ink font-typewriter text-sm">
-                  <div className="col-span-2 space-y-4">
-                    <h3 className="uppercase font-bold tracking-widest border-b border-gray-300 pb-2">
-                      The Case Study
-                    </h3>
-                    <p className="leading-relaxed font-sans text-base">
-                      This was my first attempt at building a robust React
-                      portfolio. I focused on clean architecture and responsive
-                      design. However, it felt too rigid and corporate. That's
-                      why I'm building this current "Desk" version—to inject
-                      more personality.
-                    </p>
-                    <p className="leading-relaxed font-sans text-base">
-                      Tech stack included React, CSS Modules, and a custom
-                      Webpack config.
-                    </p>
-                  </div>
-                  <div className="space-y-4 bg-yellow-100 p-4 shadow-sm -rotate-1">
-                    <h3 className="uppercase font-bold tracking-widest border-b border-yellow-300 pb-2">
-                      Tech Details
-                    </h3>
-                    <ul className="space-y-2">
-                      <li>&gt; React 17</li>
-                      <li>&gt; Framer Motion</li>
-                      <li>&gt; Vercel</li>
-                    </ul>
+
+                {/* Stamp Links */}
+                <div className="flex gap-6 mt-8 justify-center">
+                  {item.project.liveDemoUrl && (
                     <a
-                      href="https://github.com"
+                      href={item.project.liveDemoUrl}
                       target="_blank"
-                      rel="noopener noreferrer"
-                      className="block mt-4 text-blue-600 underline hover:text-blue-800 font-hand text-xl"
+                      rel="noreferrer"
+                      className="font-stamp text-blueInk text-xl uppercase border-4 border-blueInk px-4 py-2 rotate-[-3deg] hover:bg-blueInk/10 transition-colors"
                     >
-                      View Source -{">"}
+                      Live Demo
                     </a>
-                  </div>
+                  )}
+                  {item.project.githubUrl && (
+                    <a
+                      href={item.project.githubUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="font-stamp text-ink/80 text-xl uppercase border-4 border-ink/80 px-4 py-2 rotate-[2deg] hover:bg-ink/10 transition-colors"
+                    >
+                      GitHub
+                    </a>
+                  )}
                 </div>
               </div>
-            ) : (
-              <div className="space-y-6">
-                <h2 className="text-4xl font-sans font-bold">
-                  SaaS Dashboard{" "}
-                  <span className="font-stamp text-red-500 text-sm align-top ml-4 uppercase rotate-[-5deg] inline-block border-2 border-red-500 p-1">
-                    Confidential
-                  </span>
-                </h2>
-                <div className="w-full h-64 bg-gray-300 relative overflow-hidden flex items-center justify-center border border-gray-200 shadow-sm">
-                  <span className="font-typewriter text-gray-500">
-                    Analytics Graph Placeholder
-                  </span>
-                </div>
-                <div className="text-ink font-typewriter text-sm space-y-4">
-                  <h3 className="uppercase font-bold tracking-widest border-b border-gray-300 pb-2">
-                    Project Notes
-                  </h3>
-                  <p className="leading-relaxed font-sans text-base">
-                    A complex internal dashboard handling thousands of data
-                    points rendering in real time. I optimized the component
-                    lifecycle and switched to a canvas-based rendering approach
-                    for the heavy metrics graphs.
+
+              {/* Right: Typed Report */}
+              <div className="w-full md:w-1/2 flex flex-col">
+                {/* Report Header */}
+                <div className="border-b-2 border-black/20 pb-4 mb-6 relative">
+                  <p className="font-typewriter text-xs text-gray-500 uppercase tracking-widest mb-2">
+                    Project Report No. {item.id}
+                  </p>
+                  <h2 className="text-4xl font-typewriter font-bold uppercase underline underline-offset-4 decoration-2">
+                    {item.project.title}
+                  </h2>
+                  <br />
+                  <p className="font-typewriter text-sm font-bold mt-2">
+                    SUBJECT: Case Study Review
                   </p>
                 </div>
+
+                {/* Body Text */}
+                <div className="font-typewriter text-ink/90 text-sm md:text-base leading-relaxed space-y-6">
+                  <div>
+                    <h3 className="uppercase font-bold border-b border-black/10 inline-block mb-2 text-xs text-ink bg-sticky/50">
+                      1. Problem
+                    </h3>
+                    <p className="pl-2 border-l-2 border-alert/50">
+                      {item.project.problem}
+                    </p>
+                  </div>
+
+                  <div>
+                    <h3 className="uppercase font-bold border-b border-black/10 inline-block mb-2 text-xs text-ink bg-sticky/50">
+                      2. Solution
+                    </h3>
+                    <p className="pl-2 border-l-2 border-blueInk/50">
+                      {item.project.solution}
+                    </p>
+                  </div>
+
+                  <div>
+                    <h3 className="uppercase font-bold border-b border-black/10 inline-block mb-2 text-xs text-ink bg-sticky/50">
+                      3. Stack
+                    </h3>
+                    <ul className="pl-2 space-y-1">
+                      {item.project.stack?.map((tech: string, i: number) => (
+                        <li key={i} className="flex gap-2 items-center">
+                          <span className="text-alert font-bold">*</span> {tech}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
               </div>
-            )}
-          </div>
-        </motion.div>
+            </div>
+          )}
+        </div>
       </motion.div>
-    </AnimatePresence>
+    </motion.div>
   );
 };
 

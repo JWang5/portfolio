@@ -8,6 +8,10 @@ export default {
         ink: "#2C2C2C",
         sticky: "#FFEB3B",
         tape: "rgba(255, 255, 255, 0.4)",
+        alert: "#FF5252",
+        blueInk: "#1E88E5",
+        folder: "#E6CE9E",
+        paper: "#FDFBF7",
       },
       fontFamily: {
         typewriter: ['"Courier Prime"', "monospace"],

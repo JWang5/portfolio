@@ -1,0 +1,102 @@
+{
+  "stickyNotes": [
+    {
+      "id": "welcome-note",
+      "offsetX": -128,
+      "offsetY": -128,
+      "rotation": -2,
+      "color": "sticky",
+      "title": "Hi, I'm Jiayi.",
+      "subtitle": "Start dragging!",
+      "icon": "👆"
+    }
+  ],
+  "projects": [
+    {
+      "id": "portfolio-v1",
+      "title": "Portfolio v1",
+      "image": "https://images.unsplash.com/photo-1549692520-acc6669e2f0c?q=80&w=400&h=400&auto=format&fit=crop",
+      "offsetX": 350,
+      "offsetY": -150,
+      "rotation": 3,
+      "problem": "I needed a way to showcase my work, but didn't want a boring grid layout.",
+      "solution": "Built a clean, responsive React SPA using standard patterns. While it lacked personality, it proved I could ship a solid frontend application.",
+      "stack": ["React 17", "CSS Modules", "Webpack", "Vercel"],
+      "liveDemoUrl": "https://example.com",
+      "githubUrl": "https://github.com/example/portfolio-v1"
+    },
+    {
+      "id": "saas-dash",
+      "title": "SaaS Dashboard",
+      "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=400&h=400&auto=format&fit=crop",
+      "offsetX": 250,
+      "offsetY": -300,
+      "rotation": -4,
+      "problem": "Handling thousands of data points rendering in real-time caused performance bottlenecks and jittery UI updates.",
+      "solution": "Optimized the React component lifecycle and migrated the heavy metrics graphs to a canvas-based rendering approach, solving the FPS drops completely.",
+      "stack": ["React", "TypeScript", "Canvas API", "Tailwind CSS"],
+      "liveDemoUrl": "https://example.com/demo",
+      "githubUrl": "https://github.com/example/saas-dash"
+    }
+  ],
+  "receipt": {
+    "name": "Jiayi Wang",
+    "ip": "127.0.0.1 - LOCALHOST",
+    "orderNumber": "ORD #88219",
+    "items": [
+      { "name": "React.js", "price": "$12.00", "bold": false },
+      { "name": "Node.js Env", "price": "$8.00", "bold": false },
+      { "name": "TypeScript", "price": "$12.00", "bold": true },
+      { "name": "Tailwind CSS", "price": "$5.50", "bold": false },
+      { "name": "Bugs (Fixed)", "price": "-$2.00", "bold": false }
+    ],
+    "total": "HIRED",
+    "stamp": "PAID",
+    "footer": "Thank you for visiting!",
+    "offsetX": -650,
+    "offsetY": 250,
+    "rotation": -2
+  },
+  "journey": [
+    {
+      "id": "edu-1",
+      "type": "diploma",
+      "title": "B.S. Computer Science",
+      "institution": "University of Technology",
+      "year": "2018 - 2022",
+      "offsetX": 800,
+      "offsetY": -200,
+      "rotation": -4
+    },
+    {
+      "id": "career-1",
+      "type": "id-badge",
+      "title": "Front-End Intern",
+      "organization": "WebCorp",
+      "year": "2021",
+      "offsetX": 1100,
+      "offsetY": 150,
+      "rotation": 6
+    },
+    {
+      "id": "career-2",
+      "type": "offer-letter",
+      "title": "Junior Developer",
+      "organization": "Tech Solutions Inc.",
+      "year": "2022 - 2023",
+      "offsetX": 1500,
+      "offsetY": -50,
+      "rotation": -2
+    },
+    {
+      "id": "career-3",
+      "type": "id-badge",
+      "title": "Frontend Engineer",
+      "organization": "Creative Agency",
+      "year": "2023 - Present",
+      "offsetX": 1900,
+      "offsetY": 250,
+      "rotation": 8
+    }
+  ]
+}
