@@ -21,15 +21,15 @@ export type JourneyDataType = {
 // --- Sub Components for different Artifacts ---
 
 const Diploma = ({ item }: { item: JourneyDataType }) => (
-  <div className="w-72 h-48 bg-[#FFF8DC] border-4 border-[#D2B48C] shadow-md p-4 flex flex-col items-center justify-center font-typewriter relative">
-    <div className="border-2 border-double border-[#D2B48C] w-full h-full flex flex-col items-center justify-center p-2 text-center bg-[#fdf5d3]">
-      <h3 className="text-xl font-bold font-sans mb-2 uppercase text-[#5c4033]">
+  <div className="w-72 h-48 bg-diploma border-4 border-diplomaBorder shadow-md p-4 flex flex-col items-center justify-center font-typewriter relative">
+    <div className="border-2 border-double border-diplomaBorder w-full h-full flex flex-col items-center justify-center p-2 text-center bg-diplomaInner">
+      <h3 className="text-xl font-bold font-sans mb-2 uppercase text-diplomaText">
         {item.title}
       </h3>
-      <p className="text-sm italic mb-1 text-[#8b4513] font-serif">
+      <p className="text-sm italic mb-1 text-diplomaAccent font-serif">
         {item.institution}
       </p>
-      <p className="text-xs text-[#5c4033]">{item.year}</p>
+      <p className="text-xs text-diplomaText">{item.year}</p>
       <div className="absolute bottom-4 right-6 w-12 h-12 rounded-full border border-yellow-600 bg-yellow-500 opacity-60 flex items-center justify-center shadow-inner">
         <span className="text-[8px] font-bold text-yellow-900 tracking-tighter">
           OFFICIAL
@@ -169,10 +169,9 @@ const EvidenceBoard: React.FC<EvidenceBoardProps> = ({ centerPos }) => {
               key={`yarn-${item.id}`}
               d={`M ${prev.centerX} ${prev.centerY} Q ${midX} ${midY} ${item.centerX} ${item.centerY}`}
               fill="transparent"
-              stroke="#D32F2F"
+              stroke="currentColor"
               strokeWidth="3"
-              className="drop-shadow-md opacity-80"
-              style={{ filter: "drop-shadow(2px 4px 2px rgba(0,0,0,0.2))" }}
+              className="text-yarn drop-shadow-yarn opacity-80"
             />
           );
         })}

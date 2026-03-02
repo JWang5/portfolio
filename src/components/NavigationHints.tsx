@@ -28,13 +28,14 @@ const NavigationHints: React.FC<NavigationHintsProps> = ({ centerPos }) => {
         </defs>
 
         <g
-          stroke="#4B4B4B"
+          stroke="currentColor"
           strokeWidth="2"
           fill="none"
           filter="url(#pencil)"
           strokeLinecap="round"
           strokeLinejoin="round"
           opacity="0.6"
+          className="text-ink"
         >
           {/* Arrow pointing East to Journey */}
           <path
@@ -47,7 +48,7 @@ const NavigationHints: React.FC<NavigationHintsProps> = ({ centerPos }) => {
           <text
             x={centerPos + 450}
             y={centerPos + 50}
-            fill="#4B4B4B"
+            fill="currentColor"
             stroke="none"
             className="font-hand text-3xl rotate-[-15deg]"
           >

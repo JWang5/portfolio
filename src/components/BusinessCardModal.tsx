@@ -1,18 +1,62 @@
-import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Copy, Linkedin, Github } from "lucide-react";
+﻿import { AnimatePresence, motion } from "framer-motion";
+import { Copy, Github, Linkedin } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 
 interface BusinessCardModalProps {
   isOpen: boolean;
 }
 
-const BusinessCardModal: React.FC<BusinessCardModalProps> = ({ isOpen }) => {
-  const [showToast, setShowToast] = useState(false);
+const EMAIL = "jiayiwng96@gmail.com";
+const GITHUB_URL = "https://github.com/JWang5";
+const LINKEDIN_URL = "https://linkedin.com";
+const COPY_TOAST_MS = 2000;
 
-  const copyEmail = () => {
-    navigator.clipboard.writeText("hello@developer.com");
-    setShowToast(true);
-    setTimeout(() => setShowToast(false), 2000);
+export default function BusinessCardModal({ isOpen }: BusinessCardModalProps) {
+  const [showToast, setShowToast] = useState(false);
+  const toastTimeoutRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (!isOpen && toastTimeoutRef.current !== null) {
+      window.clearTimeout(toastTimeoutRef.current);
+      toastTimeoutRef.current = null;
+    }
+  }, [isOpen]);
+
+  useEffect(() => {
+    return () => {
+      if (toastTimeoutRef.current !== null) {
+        window.clearTimeout(toastTimeoutRef.current);
+      }
+    };
+  }, []);
+
+  const copyEmail = async () => {
+    try {
+      if (navigator.clipboard?.writeText && window.isSecureContext) {
+        await navigator.clipboard.writeText(EMAIL);
+      } else {
+        const textarea = document.createElement("textarea");
+        textarea.value = EMAIL;
+        textarea.style.position = "fixed";
+        textarea.style.opacity = "0";
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand("copy");
+        document.body.removeChild(textarea);
+      }
+
+      setShowToast(true);
+
+      if (toastTimeoutRef.current !== null) {
+        window.clearTimeout(toastTimeoutRef.current);
+      }
+
+      toastTimeoutRef.current = window.setTimeout(() => {
+        setShowToast(false);
+      }, COPY_TOAST_MS);
+    } catch {
+      setShowToast(false);
+    }
   };
 
   return (
@@ -23,15 +67,12 @@ const BusinessCardModal: React.FC<BusinessCardModalProps> = ({ isOpen }) => {
           animate={{ scale: 1, rotateY: 0, opacity: 1 }}
           exit={{ scale: 0.8, rotateY: -90, opacity: 0 }}
           transition={{ type: "spring", damping: 20, stiffness: 100 }}
-          className="absolute top-full right-0 mt-4 w-[360px] h-[300px] bg-[#F4F2EC] shadow-2xl p-4 z-[100] paper-noisy cursor-default"
+          className="absolute top-full right-0 mt-4 w-[360px] h-[300px] bg-card shadow-modal p-4 z-[100] paper-noisy cursor-default"
           style={{
-            boxShadow:
-              "0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(0, 0, 0, 0.05)",
             perspective: "1000px",
           }}
         >
-          <div className="w-full h-full border-2 border-[#E5E0D8] p-6 flex flex-col items-center justify-center relative bg-[#F4F2EC]/80">
-            {/* Top section: Name & Role */}
+          <div className="w-full h-full border-2 border-cardBorder p-6 flex flex-col items-center justify-center relative bg-card/80">
             <div className="text-center w-full">
               <h2 className="text-2xl font-typewriter font-bold text-ink tracking-widest mt-2 uppercase">
                 Jiayi Wang
@@ -41,14 +82,13 @@ const BusinessCardModal: React.FC<BusinessCardModalProps> = ({ isOpen }) => {
               </p>
             </div>
 
-            {/* Divider */}
-            <div className="w-16 h-[2px] bg-[#D4D0C5] my-6"></div>
+            <div className="w-16 h-[2px] bg-divider my-6"></div>
 
-            {/* Bottom section: Handles & Contact */}
             <div className="flex flex-col gap-5 font-typewriter text-sm text-gray-700 w-full px-4 mb-2">
               <button
                 onClick={copyEmail}
                 className="flex items-center gap-4 hover:text-ink transition-colors group text-left cursor-pointer"
+                type="button"
               >
                 <div className="w-5 flex justify-center">
                   <Copy
@@ -56,11 +96,11 @@ const BusinessCardModal: React.FC<BusinessCardModalProps> = ({ isOpen }) => {
                     className="text-gray-600 group-hover:text-ink"
                   />
                 </div>
-                <span>jiayiwng96@gmail.com</span>
+                <span>{EMAIL}</span>
               </button>
 
               <a
-                href="https://github.com/JWang5"
+                href={GITHUB_URL}
                 target="_blank"
                 rel="noreferrer"
                 className="flex items-center gap-4 hover:text-ink transition-colors group w-max"
@@ -75,7 +115,7 @@ const BusinessCardModal: React.FC<BusinessCardModalProps> = ({ isOpen }) => {
               </a>
 
               <a
-                href="https://linkedin.com"
+                href={LINKEDIN_URL}
                 target="_blank"
                 rel="noreferrer"
                 className="flex items-center gap-4 hover:text-ink transition-colors group w-max"
@@ -86,12 +126,11 @@ const BusinessCardModal: React.FC<BusinessCardModalProps> = ({ isOpen }) => {
                     className="text-gray-600 group-hover:text-ink"
                   />
                 </div>
-                <span>linkedin.com/in/alexmaker</span>
+                <span>linkedin.com</span>
               </a>
             </div>
           </div>
 
-          {/* Custom Toast Notification */}
           <AnimatePresence>
             {showToast && (
               <motion.div
@@ -99,6 +138,8 @@ const BusinessCardModal: React.FC<BusinessCardModalProps> = ({ isOpen }) => {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 className="absolute -bottom-12 left-1/2 -translate-x-1/2 bg-ink text-canvas font-sans text-xs px-4 py-2 rounded-full shadow-lg border border-gray-700"
+                role="status"
+                aria-live="polite"
               >
                 Copied!
               </motion.div>
@@ -108,6 +149,4 @@ const BusinessCardModal: React.FC<BusinessCardModalProps> = ({ isOpen }) => {
       )}
     </AnimatePresence>
   );
-};
-
-export default BusinessCardModal;
+}

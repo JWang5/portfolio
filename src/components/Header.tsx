@@ -1,11 +1,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import BusinessCardModal from "./BusinessCardModal";
 
-interface HeaderProps {
-  onZoomIn?: () => void;
-}
-
-const Header: React.FC<HeaderProps> = ({ onZoomIn }) => {
+const Header: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 

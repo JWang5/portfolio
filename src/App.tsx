@@ -1,6 +1,6 @@
-import { useRef, useState } from "react";
+﻿import { useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import DesktopSurface from "./pages/DesktopSurface";
+import DesktopSurface from "./components/DesktopSurface";
 import Lightbox from "./components/Lightbox";
 import Header from "./components/Header";
 
@@ -59,7 +59,7 @@ function App() {
           onClick={() => setIsAboutMinimized(false)}
           className="fixed bottom-6 left-1/2 -translate-x-1/2 bg-white text-ink border-2 border-red-500 px-6 py-3 rounded-full shadow-2xl font-bold font-typewriter flex items-center gap-3 hover:bg-red-50 transition-colors z-[100] cursor-pointer"
         >
-          <div className="w-3 h-3 bg-red-500 rounded-full animate-pulse shadow-[0_0_8px_rgba(239,68,68,0.5)]" />
+          <div className="w-3 h-3 bg-red-500 rounded-full animate-pulse shadow-alert" />
           <span>ABOUT ME</span>
         </motion.button>
       )}
@@ -68,3 +68,4 @@ function App() {
 }
 
 export default App;
+

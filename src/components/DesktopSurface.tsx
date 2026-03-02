@@ -9,13 +9,10 @@ import SecretStash from "../components/SecretStash";
 import EvidenceBoard from "../components/EvidenceBoard";
 import NavigationHints from "../components/NavigationHints";
 import portfolioData from "../data.json";
+import type { ActiveItem } from "../types/portfolio";
 
 interface DesktopSurfaceProps {
-  onOpenItem: (item: {
-    type: string;
-    id: string;
-    project?: Record<string, unknown>;
-  }) => void;
+  onOpenItem: (item: ActiveItem) => void;
   isAboutMinimized: boolean;
   onAboutMinimize: () => void;
   hasMinimizedAtLeastOnce: boolean;
@@ -100,7 +97,7 @@ const DesktopSurface: React.FC<DesktopSurfaceProps> = ({
                 onOpenItem({
                   type: "project",
                   id: project.id,
-                  project: project,
+                  project,
                 })
               }
             />
@@ -137,16 +134,7 @@ const DesktopSurface: React.FC<DesktopSurfaceProps> = ({
           >
             <div className="absolute top-0 w-full h-4 bg-pink-300 rounded-t-sm" />
             <div className="absolute top-4 w-full h-2 bg-gray-400" />
-            <div
-              className="absolute bottom-0 w-full h-4"
-              style={{
-                borderLeft: "4px solid transparent",
-                borderRight: "4px solid transparent",
-                borderTop: "16px solid #e1c699",
-                transform: "translateY(100%)",
-                position: "absolute",
-              }}
-            >
+            <div className="absolute bottom-0 w-full h-4 translate-y-full border-l-[4px] border-r-[4px] border-t-[16px] border-l-transparent border-r-transparent border-t-pencilTip">
               <div className="w-1 h-1 bg-gray-800 rounded-full absolute -top-[16px] left-[50%] -translate-x-[50%]" />
             </div>
           </motion.div>

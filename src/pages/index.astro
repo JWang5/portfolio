@@ -1,0 +1,41 @@
+﻿---
+import "../index.css";
+import DeskSurfaceIsland from "../islands/DeskSurfaceIsland";
+import ContactMeIsland from "../islands/ContactMeIsland";
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Jiayi's Desk</title>
+    <meta
+      name="description"
+      content="Interactive desk-style developer portfolio built with Astro and React islands."
+    />
+  </head>
+  <body>
+    <header class="fixed top-0 left-0 right-0 h-20 bg-canvas/60 backdrop-blur-md z-50 flex items-center justify-between px-8">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-full bg-sticky flex items-center justify-center font-bold font-sans text-ink">
+          JW
+        </div>
+        <span class="font-sans font-bold text-lg">Jiayi's Desk</span>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-8 font-sans text-sm text-gray-500" aria-label="Primary">
+        <a href="#projects" class="hover:text-ink transition-colors">Projects</a>
+        <a href="#about" class="hover:text-ink transition-colors">About</a>
+      </nav>
+
+      <ContactMeIsland client:idle />
+    </header>
+
+    <DeskSurfaceIsland client:load />
+
+    <div class="fixed bottom-6 left-6 flex space-x-2 bg-white/70 backdrop-blur-md px-4 py-2 rounded-lg border border-gray-200 z-[70]">
+      <span class="text-sm font-typewriter text-gray-500">Drag to pan</span>
+      <span class="text-sm border-l border-gray-300 pl-2 font-typewriter text-gray-500">Click &amp; Drag to move items</span>
+    </div>
+  </body>
+</html>
