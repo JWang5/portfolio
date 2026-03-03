@@ -1,12 +1,11 @@
-import { motion, AnimatePresence } from "framer-motion";
-import { TransformWrapper, TransformComponent } from "react-zoom-pan-pinch";
-import StickyNote from "../components/StickyNote";
+import { AnimatePresence, motion } from "framer-motion";
+import { TransformComponent, TransformWrapper } from "react-zoom-pan-pinch";
+import EvidenceBoard from "../components/EvidenceBoard";
+import NavigationHints from "../components/NavigationHints";
 import Polaroid from "../components/Polaroid";
 import Receipt from "../components/Receipt";
 import SkillsCard from "../components/SkillsCard";
-import SecretStash from "../components/SecretStash";
-import EvidenceBoard from "../components/EvidenceBoard";
-import NavigationHints from "../components/NavigationHints";
+import StickyNote from "../components/StickyNote";
 import portfolioData from "../data/data.json";
 import type { ActiveItem } from "../types/portfolio";
 
@@ -197,8 +196,8 @@ export default function DesktopSurface({
             <AnimatePresence>
               {!isAboutMinimized && (
                 <SkillsCard
-                  initialX={centerPos - 700}
-                  initialY={centerPos - 250}
+                  initialX={centerPos - 680}
+                  initialY={centerPos - 270}
                   rotation={-1}
                   onPinClick={onAboutMinimize}
                   isRestoring={hasMinimizedAtLeastOnce}
@@ -235,6 +234,7 @@ export default function DesktopSurface({
               footer={portfolioData.receipt.footer}
             />
 
+            {/* pencil */}
             <motion.div
               className="no-pan absolute w-2 h-48 bg-yellow-400 rounded-sm shadow-md"
               style={{
@@ -268,10 +268,10 @@ export default function DesktopSurface({
               onJourneyClick={() => resetView(setTransform)}
             />
 
-            <SecretStash
+            {/* <SecretStash
               initialX={centerPos + 1000}
               initialY={centerPos - 800}
-            />
+            /> */}
           </div>
         </TransformComponent>
       )}

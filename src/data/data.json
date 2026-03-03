@@ -58,9 +58,9 @@
     ],
     "total": "HIRED",
     "footer": "Thank you for visiting!",
-    "offsetX": -650,
-    "offsetY": 250,
-    "rotation": -2
+    "offsetX": -670,
+    "offsetY": 120,
+    "rotation": 1
   },
   "journey": [
     {
