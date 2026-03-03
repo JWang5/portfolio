@@ -2,6 +2,7 @@ export type PortfolioProject = {
   id: string;
   title: string;
   image: string;
+  videoUrl?: string;
   problem: string;
   solution: string;
   stack: string[];

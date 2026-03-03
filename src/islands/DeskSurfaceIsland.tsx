@@ -1,7 +1,9 @@
-﻿import { lazy, Suspense, useState } from "react";
+﻿import { lazy, Suspense, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import DesktopSurface from "../components/DesktopSurface";
+import LoadingScene from "../components/LoadingScene";
 import type { ActiveItem } from "../types/portfolio";
+import { useLampSound } from "../hooks/useLampSound";
 
 const Lightbox = lazy(() => import("../components/Lightbox"));
 
@@ -9,6 +11,40 @@ export default function DeskSurfaceIsland() {
   const [activeItem, setActiveItem] = useState<ActiveItem | null>(null);
   const [isAboutMinimized, setIsAboutMinimized] = useState(false);
   const [hasMinimizedAtLeastOnce, setHasMinimizedAtLeastOnce] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
+  const [isRevealing, setIsRevealing] = useState(false);
+  const playLampSound = useLampSound();
+
+  const loadingDurationMs = 1400;
+  const revealDurationMs = 700;
+
+  const startLoadingSequence = (delayMs: number) => {
+    window.setTimeout(() => {
+      setIsRevealing(true);
+      window.setTimeout(() => {
+        setIsLoading(false);
+      }, revealDurationMs);
+    }, delayMs);
+  };
+
+  useEffect(() => {
+    const start = Date.now();
+
+    const finishLoading = () => {
+      const remaining = Math.max(0, loadingDurationMs - (Date.now() - start));
+      startLoadingSequence(remaining);
+    };
+
+    if (document.readyState === "complete") {
+      finishLoading();
+      return;
+    }
+
+    window.addEventListener("load", finishLoading, { once: true });
+    return () => {
+      window.removeEventListener("load", finishLoading);
+    };
+  }, []);
 
   const handleAboutMinimize = () => {
     setIsAboutMinimized(true);
@@ -17,6 +53,14 @@ export default function DeskSurfaceIsland() {
 
   return (
     <div className="w-screen h-screen overflow-hidden bg-canvas relative text-ink">
+      {isLoading && (
+        <LoadingScene
+          isRevealing={isRevealing}
+          durationMs={loadingDurationMs}
+          onPointerDown={playLampSound}
+        />
+      )}
+
       <DesktopSurface
         onOpenItem={setActiveItem}
         isAboutMinimized={isAboutMinimized}

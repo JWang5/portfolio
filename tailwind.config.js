@@ -10,7 +10,7 @@ export default {
         tape: "rgba(255, 255, 255, 0.4)",
         alert: "#FF5252",
         blueInk: "#1E88E5",
-        folder: "#E6CE9E",
+        folder: "#f5f0e7",
         paper: "#FDFBF7",
         card: "#F4F2EC",
         cardBorder: "#E5E0D8",

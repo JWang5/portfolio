@@ -50,11 +50,23 @@ export default function Lightbox({ item, onClose }: LightboxProps) {
           <div className="flex-1 w-full bg-paper shadow-inner rounded p-8 flex flex-col md:flex-row gap-8 overflow-y-auto mix-blend-multiply border border-black/5">
             <div className="w-full md:w-1/2 flex flex-col pt-4">
               <div className="relative w-full aspect-square bg-gray-200 shadow-md border-[6px] border-white rotate-[-1deg] overflow-hidden group">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-full object-cover filter grayscale group-hover:grayscale-0 transition-all duration-500"
-                />
+                {project.videoUrl ? (
+                  <video
+                    className="w-full h-full object-cover"
+                    controls
+                    playsInline
+                    poster={project.image}
+                  >
+                    <source src={project.videoUrl} type="video/mp4" />
+                    <p>Your browser does not support the video tag.</p>
+                  </video>
+                ) : (
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    className="w-full h-full object-cover duration-500"
+                  />
+                )}
                 <div className="absolute top-0 right-0 w-12 h-4 tape-strip rotate-[15deg] translate-x-2 -translate-y-1"></div>
               </div>
 
@@ -101,7 +113,9 @@ export default function Lightbox({ item, onClose }: LightboxProps) {
                   <h3 className="uppercase font-bold border-b border-black/10 inline-block mb-2 text-xs text-ink bg-sticky/50">
                     1. Problem
                   </h3>
-                  <p className="pl-2 border-l-2 border-alert/50">{project.problem}</p>
+                  <p className="pl-2 border-l-2 border-alert/50">
+                    {project.problem}
+                  </p>
                 </div>
 
                 <div>

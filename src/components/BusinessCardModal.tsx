@@ -1,5 +1,5 @@
 ﻿import { AnimatePresence, motion } from "framer-motion";
-import { Copy, Github, Linkedin } from "lucide-react";
+import { IconBrandGithub, IconBrandLinkedin, IconCopy } from "@tabler/icons-react";
 import { useEffect, useRef, useState } from "react";
 
 interface BusinessCardModalProps {
@@ -91,10 +91,7 @@ export default function BusinessCardModal({ isOpen }: BusinessCardModalProps) {
                 type="button"
               >
                 <div className="w-5 flex justify-center">
-                  <Copy
-                    size={18}
-                    className="text-gray-600 group-hover:text-ink"
-                  />
+                  <IconCopy size={18} className="text-gray-600 group-hover:text-ink" />
                 </div>
                 <span>{EMAIL}</span>
               </button>
@@ -106,7 +103,7 @@ export default function BusinessCardModal({ isOpen }: BusinessCardModalProps) {
                 className="flex items-center gap-4 hover:text-ink transition-colors group w-max"
               >
                 <div className="w-5 flex justify-center">
-                  <Github
+                  <IconBrandGithub
                     size={18}
                     className="text-gray-600 group-hover:text-ink"
                   />
@@ -121,7 +118,7 @@ export default function BusinessCardModal({ isOpen }: BusinessCardModalProps) {
                 className="flex items-center gap-4 hover:text-ink transition-colors group w-max"
               >
                 <div className="w-5 flex justify-center">
-                  <Linkedin
+                  <IconBrandLinkedin
                     size={18}
                     className="text-gray-600 group-hover:text-ink"
                   />

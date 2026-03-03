@@ -10,6 +10,12 @@
     "preview": "astro preview"
   },
   "dependencies": {
+    "@fontsource/black-ops-one": "^5.2.8",
+    "@fontsource/caveat": "^5.2.8",
+    "@fontsource/courier-prime": "^5.2.8",
+    "@fontsource/space-grotesk": "^5.2.10",
+    "@radix-ui/react-progress": "^1.1.8",
+    "@tabler/icons-react": "^3.38.0",
     "framer-motion": "^12.34.3",
     "lucide-react": "^0.575.0",
     "react": "^19.2.0",
@@ -29,6 +35,7 @@
     "eslint-plugin-react-hooks": "^7.0.1",
     "globals": "^16.5.0",
     "postcss": "^8.5.6",
+    "sass": "^1.97.3",
     "tailwindcss": "~3.4.15",
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.48.0"
