@@ -1,18 +1,20 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
+  content: ["./index.html", "./src/**/*.{astro,html,js,ts,jsx,tsx,md,mdx}"],
   theme: {
     extend: {
       colors: {
         canvas: "#E8E2D2",
         ink: "#2C2C2C",
-        sticky: "#FFEB3B",
-        tape: "rgba(255, 255, 255, 0.4)",
-        alert: "#FF5252",
+        muted: "#687280",
         blueInk: "#1E88E5",
+        border: "#d1d5db",
+        sticky: "#FFEB3B",
+        tape: "rgba(255, 255, 255, 0.6)",
+        alert: "#FF5252",
         folder: "#f5f0e7",
         paper: "#FDFBF7",
-        card: "#F4F2EC",
+        card: "#ffffff",
         cardBorder: "#E5E0D8",
         divider: "#D4D0C5",
         diploma: "#FFF8DC",
@@ -24,7 +26,6 @@ export default {
         pencilTip: "#E1C699",
         accent: "#646cffaa",
         accentReact: "#61dafbaa",
-        muted: "#888888",
       },
       fontFamily: {
         typewriter: ['"Courier Prime"', "monospace"],

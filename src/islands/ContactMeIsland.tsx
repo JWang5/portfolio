@@ -43,7 +43,7 @@ export default function ContactMeIsland() {
           setHasLoadedModal(true);
           setIsModalOpen((open) => !open);
         }}
-        className="bg-sticky text-ink font-sans font-bold py-2 px-6 rounded-full hover:scale-105 transition-transform"
+        className="bg-sticky text-ink font-bold py-2 px-6 rounded-full hover:scale-105 transition-transform"
       >
         Contact Me
       </button>

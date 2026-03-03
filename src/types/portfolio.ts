@@ -3,6 +3,7 @@ export type PortfolioProject = {
   title: string;
   image: string;
   videoUrl?: string;
+  date: string;
   problem: string;
   solution: string;
   stack: string[];

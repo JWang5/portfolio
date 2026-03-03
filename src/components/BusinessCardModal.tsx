@@ -47,7 +47,7 @@ export default function BusinessCardModal({ isOpen }: BusinessCardModalProps) {
             <div className="flex items-center gap-4">
               <button
                 onClick={() => window.open(GITHUB_URL, "_blank", "noopener")}
-                className="inline-flex w-max text-sm items-center gap-3 rounded-full border border-ink px-4 py-2 text-ink transition-colors hover:bg-ink hover:text-card"
+                className="inline-flex w-max text-sm items-center gap-3 rounded-full border border-ink px-6 py-2 text-ink transition-colors hover:bg-ink hover:text-card"
                 type="button"
               >
                 <IconBrandGithub size={16} className="text-current" />
@@ -56,7 +56,7 @@ export default function BusinessCardModal({ isOpen }: BusinessCardModalProps) {
 
               <button
                 onClick={() => window.open(LINKEDIN_URL, "_blank", "noopener")}
-                className="inline-flex w-max text-sm items-center gap-3 rounded-full border border-ink px-4 py-2 text-ink transition-colors hover:bg-ink hover:text-card"
+                className="inline-flex w-max text-sm items-center gap-3 rounded-full border border-ink px-6 py-2 text-ink transition-colors hover:bg-ink hover:text-card"
                 type="button"
               >
                 <IconBrandLinkedin size={16} className="text-current" />

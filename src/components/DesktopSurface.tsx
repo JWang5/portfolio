@@ -1,4 +1,3 @@
-﻿import React from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { TransformWrapper, TransformComponent } from "react-zoom-pan-pinch";
 import StickyNote from "../components/StickyNote";
@@ -8,7 +7,7 @@ import SkillsCard from "../components/SkillsCard";
 import SecretStash from "../components/SecretStash";
 import EvidenceBoard from "../components/EvidenceBoard";
 import NavigationHints from "../components/NavigationHints";
-import portfolioData from "../data.json";
+import portfolioData from "../data/data.json";
 import type { ActiveItem } from "../types/portfolio";
 
 interface DesktopSurfaceProps {
@@ -18,12 +17,12 @@ interface DesktopSurfaceProps {
   hasMinimizedAtLeastOnce: boolean;
 }
 
-const DesktopSurface: React.FC<DesktopSurfaceProps> = ({
+export default function DesktopSurface({
   onOpenItem,
   isAboutMinimized,
   onAboutMinimize,
   hasMinimizedAtLeastOnce,
-}) => {
+}: DesktopSurfaceProps) {
   const CANVAS_SIZE = 4000;
   const centerPos = CANVAS_SIZE / 2;
 
@@ -229,12 +228,10 @@ const DesktopSurface: React.FC<DesktopSurfaceProps> = ({
               initialX={centerPos + portfolioData.receipt.offsetX}
               initialY={centerPos + portfolioData.receipt.offsetY}
               rotation={portfolioData.receipt.rotation}
-              name={portfolioData.receipt.name}
-              ip={portfolioData.receipt.ip}
-              orderNumber={portfolioData.receipt.orderNumber}
+              title={portfolioData.receipt.title}
+              subtitle={portfolioData.receipt.subtitle}
               items={portfolioData.receipt.items}
               total={portfolioData.receipt.total}
-              stamp={portfolioData.receipt.stamp}
               footer={portfolioData.receipt.footer}
             />
 
@@ -280,6 +277,4 @@ const DesktopSurface: React.FC<DesktopSurfaceProps> = ({
       )}
     </TransformWrapper>
   );
-};
-
-export default DesktopSurface;
+}

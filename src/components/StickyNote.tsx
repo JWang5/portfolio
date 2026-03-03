@@ -1,4 +1,3 @@
-import React from "react";
 import { motion } from "framer-motion";
 
 interface StickyNoteProps {
@@ -12,7 +11,7 @@ interface StickyNoteProps {
   onDragEnd?: () => void;
 }
 
-const StickyNote: React.FC<StickyNoteProps> = ({
+export default function StickyNote({
   initialX,
   initialY,
   rotation,
@@ -21,7 +20,7 @@ const StickyNote: React.FC<StickyNoteProps> = ({
   icon,
   onDragStart,
   onDragEnd,
-}) => {
+}: StickyNoteProps) {
   return (
     <motion.div
       drag
@@ -32,15 +31,13 @@ const StickyNote: React.FC<StickyNoteProps> = ({
       onPointerDown={(e) => e.stopPropagation()}
       onDragStart={onDragStart}
       onDragEnd={onDragEnd}
-      className={`absolute w-64 h-64 bg-sticky shadow-float p-6 flex flex-col items-center justify-center cursor-grab no-pan`}
+      className={`absolute w-64 h-64 font-hand bg-sticky shadow-float p-6 flex flex-col items-center justify-center cursor-grab no-pan`}
       style={{ zIndex: 10 }}
     >
       <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-16 h-8 tape-strip z-20"></div>
-      <div className="text-center font-hand text-ink w-full select-none pointer-events-none">
-        {title && (
-          <span className="text-3xl font-hand block mb-2">{title}</span>
-        )}
-        {subtitle && <span className="text-2xl font-hand">{subtitle}</span>}
+      <div className="text-center text-ink w-full select-none pointer-events-none">
+        {title && <span className="text-3xl block mb-2">{title}</span>}
+        {subtitle && <span className="text-2xl">{subtitle}</span>}
         {icon && (
           <div className="mt-4 text-center cursor-pointer pointer-events-none">
             {icon}
@@ -49,6 +46,4 @@ const StickyNote: React.FC<StickyNoteProps> = ({
       </div>
     </motion.div>
   );
-};
-
-export default StickyNote;
+}

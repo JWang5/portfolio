@@ -17,7 +17,7 @@ import ContactMeIsland from "../islands/ContactMeIsland";
     <title>Jiayi's Desk</title>
     <meta
       name="description"
-      content="Interactive desk-style developer portfolio built with Astro and React islands."
+      content="portfolio built with Astro and React islands."
     />
   </head>
   <body>
@@ -29,7 +29,7 @@ import ContactMeIsland from "../islands/ContactMeIsland";
         <span class="font-sans font-bold text-lg">Jiayi's Desk</span>
       </div>
 
-      <nav class="hidden md:flex items-center gap-8 font-sans text-sm text-gray-500" aria-label="Primary">
+      <nav class="hidden md:flex items-center gap-8 font-sans text-sm text-muted" aria-label="Primary">
         <a href="#projects" class="hover:text-ink transition-colors">Projects</a>
         <a href="#about" class="hover:text-ink transition-colors">About</a>
       </nav>
@@ -39,9 +39,9 @@ import ContactMeIsland from "../islands/ContactMeIsland";
 
     <DeskSurfaceIsland client:load />
 
-    <div class="fixed bottom-6 left-6 flex space-x-2 bg-white/70 backdrop-blur-md px-4 py-2 rounded-lg border border-gray-200 z-[70]">
-      <span class="text-sm font-typewriter text-gray-500">Drag to pan</span>
-      <span class="text-sm border-l border-gray-300 pl-2 font-typewriter text-gray-500">Click &amp; Drag to move items</span>
+    <div class="text-sm text-muted font-typewriter fixed bottom-6 left-6 flex space-x-2 bg-white/70 backdrop-blur-md px-4 py-2 rounded-lg border border-gray-200 z-[70]">
+      <span>Drag to pan</span>
+      <span class="border-l border-border pl-2">Click &amp; Drag to move items</span>
     </div>
   </body>
 </html>

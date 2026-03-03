@@ -1,5 +1,3 @@
-﻿import React from "react";
-
 interface NavigationHintsProps {
   startX: number;
   startY: number;
@@ -10,7 +8,7 @@ interface NavigationHintsProps {
   onJourneyClick: () => void;
 }
 
-const NavigationHints: React.FC<NavigationHintsProps> = ({
+export default function NavigationHints({
   startX,
   startY,
   endX,
@@ -18,7 +16,7 @@ const NavigationHints: React.FC<NavigationHintsProps> = ({
   label,
   bend = 80,
   onJourneyClick,
-}) => {
+}: NavigationHintsProps) {
   const midX = (startX + endX) / 2;
   const midY = (startY + endY) / 2 + bend;
   const dx = endX - midX;
@@ -63,9 +61,7 @@ const NavigationHints: React.FC<NavigationHintsProps> = ({
           opacity="0.6"
           className="text-ink"
         >
-          <path
-            d={`M ${startX} ${startY} Q ${midX} ${midY} ${endX} ${endY}`}
-          />
+          <path d={`M ${startX} ${startY} Q ${midX} ${midY} ${endX} ${endY}`} />
           <path
             d={`M ${leftX} ${leftY} L ${endX} ${endY} L ${rightX} ${rightY}`}
           />
@@ -94,6 +90,4 @@ const NavigationHints: React.FC<NavigationHintsProps> = ({
       </div>
     </div>
   );
-};
-
-export default NavigationHints;
+}

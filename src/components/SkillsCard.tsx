@@ -1,4 +1,3 @@
-import React from "react";
 import { motion } from "framer-motion";
 
 interface SkillsCardProps {
@@ -9,13 +8,13 @@ interface SkillsCardProps {
   isRestoring?: boolean;
 }
 
-const SkillsCard: React.FC<SkillsCardProps> = ({
+export default function SkillsCard({
   initialX,
   initialY,
   rotation,
   onPinClick,
   isRestoring = false,
-}) => {
+}: SkillsCardProps) {
   return (
     <motion.div
       initial={
@@ -38,7 +37,7 @@ const SkillsCard: React.FC<SkillsCardProps> = ({
       }}
       transition={{ type: "spring", damping: 20, stiffness: 100 }}
       onPointerDown={(e) => e.stopPropagation()}
-      className={`absolute w-80 h-96 bg-white shadow-float p-8 border border-gray-200 paper-noisy no-pan cursor-default`}
+      className={`absolute font-typewriter w-80 bg-white shadow-float p-8 border border-gray-200 paper-noisy no-pan cursor-default`}
       style={{ zIndex: 30 }}
     >
       {/* The Pin */}
@@ -47,47 +46,37 @@ const SkillsCard: React.FC<SkillsCardProps> = ({
           e.stopPropagation();
           onPinClick?.();
         }}
-        className="absolute -top-6 left-1/2 -translate-x-1/2 w-12 h-12 z-50 cursor-pointer hover:scale-125 transition-transform active:scale-95 text-4xl"
+        className="absolute -top-6 left-1/2 -translate-x-1/2 w-12 h-12 z-50 cursor-pointer hover:scale-115 transition-transform active:scale-100 text-4xl"
         title="Unpin Card"
       >
         📍
       </button>
       <div className="flex justify-between items-start mb-6">
-        <span className="text-gray-400 font-typewriter text-xs uppercase tracking-widest">
-          Index No. 042
+        <span className="text-muted text-xs uppercase tracking-widest">
+          Index No. 029
         </span>
-        <div className="w-4 h-4 rounded-full border border-gray-300"></div>
       </div>
 
-      <h2 className="text-2xl font-sans font-bold mb-4">About Me</h2>
+      <h2 className="text-2xl font-bold mb-4">About Me</h2>
 
-      <ul className="space-y-3 font-typewriter text-sm">
+      <ul className="space-y-3 text-sm mb-4">
         <li className="flex gap-2">
           <span>&gt;</span>
-          <span>Full Stack Developer based in Hamburg.</span>
+          <span>Frontend Developer based in Hamburg.</span>
         </li>
         <li className="flex gap-2">
           <span>&gt;</span>
-          <span>Obsessed with clean UI & performant code.</span>
+          <span>Obsessed with clean UI & intuitive user experiences.</span>
         </li>
         <li className="flex gap-2">
           <span>&gt;</span>
-          <span>Currently building: The future of web.</span>
+          <span>Problem-solver focused on smart, efficient solutions</span>
         </li>
       </ul>
-
-      <div className="mt-8 flex gap-3">
-        <button className="px-4 py-2 border border-gray-300 rounded font-typewriter text-xs hover:bg-gray-100 transition-colors cursor-pointer">
-          PROFILE
-        </button>
-        <button className="px-4 py-2 border border-gray-300 rounded font-typewriter text-xs hover:bg-gray-100 transition-colors cursor-pointer">
-          CV
-        </button>
+      <div className="text-sm">
+        <span>Off-hours: </span>
+        <p>Find me at concerts ✨</p>
       </div>
-
-      <div className="absolute right-8 top-8 w-16 h-16 border border-gray-200 rounded-full opacity-50"></div>
     </motion.div>
   );
-};
-
-export default SkillsCard;
+}
