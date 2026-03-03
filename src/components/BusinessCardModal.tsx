@@ -1,147 +1,69 @@
-﻿import { AnimatePresence, motion } from "framer-motion";
-import { IconBrandGithub, IconBrandLinkedin, IconCopy } from "@tabler/icons-react";
-import { useEffect, useRef, useState } from "react";
+﻿import { IconBrandGithub, IconBrandLinkedin } from "@tabler/icons-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { Mail } from "lucide-react";
 
 interface BusinessCardModalProps {
   isOpen: boolean;
 }
 
 const EMAIL = "jiayiwng96@gmail.com";
+const EMAIL_MAILTO = `mailto:${EMAIL}`;
 const GITHUB_URL = "https://github.com/JWang5";
-const LINKEDIN_URL = "https://linkedin.com";
-const COPY_TOAST_MS = 2000;
+const LINKEDIN_URL = "https://www.linkedin.com/in/jiayi-wang-266201167";
 
 export default function BusinessCardModal({ isOpen }: BusinessCardModalProps) {
-  const [showToast, setShowToast] = useState(false);
-  const toastTimeoutRef = useRef<number | null>(null);
-
-  useEffect(() => {
-    if (!isOpen && toastTimeoutRef.current !== null) {
-      window.clearTimeout(toastTimeoutRef.current);
-      toastTimeoutRef.current = null;
-    }
-  }, [isOpen]);
-
-  useEffect(() => {
-    return () => {
-      if (toastTimeoutRef.current !== null) {
-        window.clearTimeout(toastTimeoutRef.current);
-      }
-    };
-  }, []);
-
-  const copyEmail = async () => {
-    try {
-      if (navigator.clipboard?.writeText && window.isSecureContext) {
-        await navigator.clipboard.writeText(EMAIL);
-      } else {
-        const textarea = document.createElement("textarea");
-        textarea.value = EMAIL;
-        textarea.style.position = "fixed";
-        textarea.style.opacity = "0";
-        document.body.appendChild(textarea);
-        textarea.select();
-        document.execCommand("copy");
-        document.body.removeChild(textarea);
-      }
-
-      setShowToast(true);
-
-      if (toastTimeoutRef.current !== null) {
-        window.clearTimeout(toastTimeoutRef.current);
-      }
-
-      toastTimeoutRef.current = window.setTimeout(() => {
-        setShowToast(false);
-      }, COPY_TOAST_MS);
-    } catch {
-      setShowToast(false);
-    }
-  };
-
   return (
     <AnimatePresence>
       {isOpen && (
         <motion.div
-          initial={{ scale: 0.8, rotateY: 90, opacity: 0 }}
-          animate={{ scale: 1, rotateY: 0, opacity: 1 }}
-          exit={{ scale: 0.8, rotateY: -90, opacity: 0 }}
-          transition={{ type: "spring", damping: 20, stiffness: 100 }}
-          className="absolute top-full right-0 mt-4 w-[360px] h-[300px] bg-card shadow-modal p-4 z-[100] paper-noisy cursor-default"
-          style={{
-            perspective: "1000px",
+          initial={{ scale: 0.7, y: -18, opacity: 0 }}
+          animate={{ scale: 1, y: 0, opacity: 1 }}
+          exit={{ scale: 0.8, y: -12, opacity: 0 }}
+          transition={{
+            type: "spring",
+            damping: 22,
+            stiffness: 260,
+            mass: 0.8,
           }}
+          style={{ transformOrigin: "top right" }}
+          className="absolute font-typewriter top-full right-0 mt-4 rounded-xl w-[360px] bg-card shadow-modal p-4 z-[100] cursor-default"
         >
-          <div className="w-full h-full border-2 border-cardBorder p-6 flex flex-col items-center justify-center relative bg-card/80">
-            <div className="text-center w-full">
-              <h2 className="text-2xl font-typewriter font-bold text-ink tracking-widest mt-2 uppercase">
+          <div className="w-full h-full p-4 flex flex-col items-center justify-center gap-6">
+            <div className="text-center w-full flex flex-col gap-1">
+              <h2 className="text-2xl font-bold text-ink tracking-widest uppercase">
                 Jiayi Wang
               </h2>
-              <p className="font-typewriter text-xs text-gray-500 mt-4 uppercase tracking-[0.2em]">
+              <p className="text-xs text-muted uppercase tracking-[0.2em]">
                 Frontend Developer
               </p>
             </div>
-
-            <div className="w-16 h-[2px] bg-divider my-6"></div>
-
-            <div className="flex flex-col gap-5 font-typewriter text-sm text-gray-700 w-full px-4 mb-2">
+            <a
+              href={EMAIL_MAILTO}
+              className="flex items-center text-ink gap-4 cursor-pointer text-sm items-center justify-center"
+            >
+              <Mail size={16} />
+              <span>{EMAIL}</span>
+            </a>
+            <div className="flex items-center gap-4">
               <button
-                onClick={copyEmail}
-                className="flex items-center gap-4 hover:text-ink transition-colors group text-left cursor-pointer"
+                onClick={() => window.open(GITHUB_URL, "_blank", "noopener")}
+                className="inline-flex w-max text-sm items-center gap-3 rounded-full border border-ink px-4 py-2 text-ink transition-colors hover:bg-ink hover:text-card"
                 type="button"
               >
-                <div className="w-5 flex justify-center">
-                  <IconCopy size={18} className="text-gray-600 group-hover:text-ink" />
-                </div>
-                <span>{EMAIL}</span>
+                <IconBrandGithub size={16} className="text-current" />
+                <span>GitHub</span>
               </button>
 
-              <a
-                href={GITHUB_URL}
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center gap-4 hover:text-ink transition-colors group w-max"
+              <button
+                onClick={() => window.open(LINKEDIN_URL, "_blank", "noopener")}
+                className="inline-flex w-max text-sm items-center gap-3 rounded-full border border-ink px-4 py-2 text-ink transition-colors hover:bg-ink hover:text-card"
+                type="button"
               >
-                <div className="w-5 flex justify-center">
-                  <IconBrandGithub
-                    size={18}
-                    className="text-gray-600 group-hover:text-ink"
-                  />
-                </div>
-                <span>github.com/JWang5</span>
-              </a>
-
-              <a
-                href={LINKEDIN_URL}
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center gap-4 hover:text-ink transition-colors group w-max"
-              >
-                <div className="w-5 flex justify-center">
-                  <IconBrandLinkedin
-                    size={18}
-                    className="text-gray-600 group-hover:text-ink"
-                  />
-                </div>
-                <span>linkedin.com</span>
-              </a>
+                <IconBrandLinkedin size={16} className="text-current" />
+                <span>Linkedin</span>
+              </button>
             </div>
           </div>
-
-          <AnimatePresence>
-            {showToast && (
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                className="absolute -bottom-12 left-1/2 -translate-x-1/2 bg-ink text-canvas font-sans text-xs px-4 py-2 rounded-full shadow-lg border border-gray-700"
-                role="status"
-                aria-live="polite"
-              >
-                Copied!
-              </motion.div>
-            )}
-          </AnimatePresence>
         </motion.div>
       )}
     </AnimatePresence>
