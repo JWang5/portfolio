@@ -81,6 +81,44 @@ export default function DesktopSurface({
   const backArrowStartY = journeyBackY - 60;
   const backArrowEndX = journeyBackX + 20;
   const backArrowEndY = journeyBackY - 20;
+  const mainTargets = [
+    ...portfolioData.stickyNotes.map((note) => ({
+      x: centerPos + note.offsetX,
+      y: centerPos + note.offsetY,
+      width: 256,
+      height: 256,
+    })),
+    ...portfolioData.projects.map((project) => ({
+      x: centerPos + project.offsetX,
+      y: centerPos + project.offsetY,
+      width: 288,
+      height: 320,
+    })),
+    {
+      x: centerPos - 680,
+      y: centerPos - 270,
+      width: 320,
+      height: 430,
+    },
+    {
+      x: centerPos + portfolioData.receipt.offsetX,
+      y: centerPos + portfolioData.receipt.offsetY,
+      width: 288,
+      height: 460,
+    },
+    {
+      x: centerPos - 200,
+      y: centerPos + 200,
+      width: 8,
+      height: 208,
+    },
+  ];
+  const mainMinX = Math.min(...mainTargets.map((item) => item.x));
+  const mainMinY = Math.min(...mainTargets.map((item) => item.y));
+  const mainMaxX = Math.max(...mainTargets.map((item) => item.x + item.width));
+  const mainMaxY = Math.max(...mainTargets.map((item) => item.y + item.height));
+  const mainTargetX = (mainMinX + mainMaxX) / 2;
+  const mainTargetY = (mainMinY + mainMaxY) / 2;
   const initialPencilX = centerPos - 200;
   const initialPencilY = centerPos + 200;
   const [pencilPosition, setPencilPosition] = useState({
@@ -109,14 +147,37 @@ export default function DesktopSurface({
   ) => {
     const viewWidth = window.innerWidth;
     const viewHeight = window.innerHeight;
-    const headerHeight =
-      document.querySelector("header")?.getBoundingClientRect().height ?? 0;
+    const headerHeight = 80;
     const viewportCenterY = viewHeight / 2 + headerHeight / 2;
     const nextScale = 1;
     const nextX = -(journeyTargetX * nextScale - viewWidth / 2);
     const nextY = -(journeyTargetY * nextScale - viewportCenterY);
 
     setTransform(nextX, nextY, nextScale, 800, "easeOut");
+  };
+
+  const focusMainContent = (
+    setTransform: (
+      newPositionX: number,
+      newPositionY: number,
+      newScale: number,
+      animationTime?: number,
+      animationType?: any,
+    ) => void,
+    animationTime = 800,
+  ) => {
+    const viewWidth = window.innerWidth;
+    const viewHeight = window.innerHeight;
+    const headerHeight = 80;
+    const viewportCenterY = viewHeight / 2 + headerHeight / 2;
+    const topSafeGap = 20;
+    const nextScale = 1;
+    const nextX = -(mainTargetX * nextScale - viewWidth / 2);
+    const centeredY = -(mainTargetY * nextScale - viewportCenterY);
+    const safeTopY = headerHeight + topSafeGap - mainMinY * nextScale;
+    const nextY = Math.max(centeredY, safeTopY);
+
+    setTransform(nextX, nextY, nextScale, animationTime, "easeOut");
   };
 
   const resetView = (
@@ -128,13 +189,7 @@ export default function DesktopSurface({
       animationType?: any,
     ) => void,
   ) => {
-    const viewWidth = window.innerWidth;
-    const viewHeight = window.innerHeight;
-    const nextScale = 1;
-    const nextX = -(centerPos * nextScale - viewWidth / 2);
-    const nextY = -(centerPos * nextScale - viewHeight / 2);
-
-    setTransform(nextX, nextY, nextScale, 800, "easeOut");
+    focusMainContent(setTransform, 800);
   };
 
   return (
@@ -142,7 +197,10 @@ export default function DesktopSurface({
       initialScale={1}
       minScale={0.1}
       maxScale={4}
-      centerOnInit={true}
+      centerOnInit={false}
+      onInit={(utils) => {
+        focusMainContent(utils.setTransform, 0);
+      }}
       limitToBounds={false}
       panning={{
         velocityDisabled: true,
