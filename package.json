@@ -3,14 +3,11 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "homepage": "https://JWang5.github.io",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
     "lint": "eslint .",
-    "preview": "astro preview",
-    "predeploy": "npm run build",
-    "deploy": "gh-pages -b main -d build"
+    "preview": "astro preview"
   },
   "dependencies": {
     "@fontsource/black-ops-one": "^5.2.8",
@@ -20,7 +17,6 @@
     "@radix-ui/react-progress": "^1.1.8",
     "@tabler/icons-react": "^3.38.0",
     "framer-motion": "^12.34.3",
-    "gh-pages": "^6.3.0",
     "lucide-react": "^0.575.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
