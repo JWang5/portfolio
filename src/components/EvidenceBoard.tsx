@@ -21,17 +21,17 @@ export type JourneyDataType = {
 
 function Diploma({ item }: { item: JourneyDataType }) {
   return (
-    <div className="w-72 h-48 bg-diploma border-4 border-diplomaBorder shadow-md p-4 flex flex-col items-center justify-center font-typewriter relative">
-      <div className="border-2 border-double border-diplomaBorder w-full h-full flex flex-col items-center justify-center p-2 text-center bg-diplomaInner">
-        <h3 className="text-xl font-bold font-sans mb-2 uppercase text-diplomaText">
+    <div className="w-72 h-48 bg-[#FFF8DC] border-4 border-[#D2B48C] shadow-md p-4 flex flex-col items-center justify-center font-typewriter relative">
+      <div className="border-2 border-double border-[#D2B48C] w-full h-full flex flex-col items-center justify-center p-2 text-center bg-[#FDF5D3]">
+        <h3 className="text-xl font-bold font-sans mb-2 uppercase text-[#5C4033]">
           {item.title}
         </h3>
-        <p className="text-sm italic mb-1 text-diplomaAccent font-serif">
+        <p className="text-sm italic mb-1 text-[#8B4513] font-serif">
           {item.institution}
         </p>
-        <p className="text-xs text-diplomaText">{item.year}</p>
-        <div className="absolute bottom-4 right-6 w-12 h-12 rounded-full border border-yellow-600 bg-yellow-500 opacity-60 flex items-center justify-center shadow-inner">
-          <span className="text-[8px] font-bold text-yellow-900 tracking-tighter">
+        <p className="text-xs text-[#5C4033]">{item.year}</p>
+        <div className="absolute bottom-6 right-6 w-12 h-12 rounded-full border-2 border-yellow-700/60 opacity-60 flex items-center justify-center shadow-inner">
+          <span className="text-[8px] font-stamp text-yellow-900 tracking-tighter">
             OFFICIAL
           </span>
         </div>
@@ -53,7 +53,7 @@ function IdBadge({ item }: { item: JourneyDataType }) {
           className="w-full h-full object-cover"
         />
       </div>
-      <h3 className="text-md font-bold font-sans text-center px-1 leading-tight text-ink w-full truncate">
+      <h3 className="text-sm font-bold font-sans text-center px-1 leading-tight text-ink w-full">
         {item.title}
       </h3>
       <p className="text-[10px] text-blue-600 font-bold mt-1 uppercase tracking-wider">
@@ -62,7 +62,6 @@ function IdBadge({ item }: { item: JourneyDataType }) {
       <div className="mt-auto w-full bg-blue-600 text-white text-center py-[2px] text-[10px] font-typewriter tracking-widest uppercase">
         {item.year}
       </div>
-      <div className="absolute bottom-10 right-2 w-6 h-6 border-2 border-red-500 rounded-full opacity-40 rotate-[15deg]"></div>
     </div>
   );
 }
@@ -82,7 +81,10 @@ function OfferLetter({ item }: { item: JourneyDataType }) {
       <p className="mb-4 relative z-10 text-ink">Dear Jiayi,</p>
       <p className="mb-2 leading-relaxed relative z-10 text-ink">
         We are thrilled to offer you the position of{" "}
-        <strong className="bg-yellow-200 px-1 text-ink">{item.title}</strong>.
+        <strong className="bg-yellow-200 text-lg px-1 text-ink">
+          {item.title}
+        </strong>
+        .
       </p>
       <p className="mb-4 leading-relaxed line-clamp-4 relative z-10 text-ink/80">
         Your skills align perfectly with our mission. We are excited for you to
@@ -112,7 +114,10 @@ function JourneyItem({
   return (
     <motion.div
       initial={{ x, y, rotate: item.rotation }}
-      whileHover={{ scale: 1.02 }}
+      whileHover={{
+        scale: 1.02,
+        zIndex: item.type === "diploma" ? 999 : 120,
+      }}
       className="absolute no-pan pointer-events-auto"
       onPointerDown={(e) => e.stopPropagation()}
       style={{ zIndex: 10 + (index % 5) }}

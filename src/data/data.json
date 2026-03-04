@@ -66,42 +66,52 @@
     {
       "id": "edu-1",
       "type": "diploma",
-      "title": "B.S. Computer Science",
-      "institution": "University of Technology",
-      "year": "2018 - 2022",
+      "title": "B.S. Software Engineering",
+      "institution": "University of Hamburg",
+      "year": "2016 - 2020",
+      "offsetX": 900,
+      "offsetY": -180,
+      "rotation": 4
+    },
+    {
+      "id": "edu-2",
+      "type": "diploma",
+      "title": "M.S. Media Informatics",
+      "institution": "University of Lübeck",
+      "year": "2020 - 2023",
       "offsetX": 800,
-      "offsetY": -200,
+      "offsetY": -80,
       "rotation": -4
     },
     {
       "id": "career-1",
       "type": "id-badge",
-      "title": "Front-End Intern",
-      "organization": "WebCorp",
-      "year": "2021",
+      "title": "Software Developer Working Student",
+      "organization": "iteratec GmbH",
+      "year": "2018 - 2020",
       "offsetX": 1100,
       "offsetY": 150,
       "rotation": 6
     },
     {
       "id": "career-2",
-      "type": "offer-letter",
-      "title": "Junior Developer",
-      "organization": "Tech Solutions Inc.",
-      "year": "2022 - 2023",
-      "offsetX": 1500,
-      "offsetY": -50,
+      "type": "id-badge",
+      "title": "Software Developer Working Student",
+      "organization": "Capgemini SE",
+      "year": "2021 - 2023",
+      "offsetX": 1400,
+      "offsetY": -80,
       "rotation": -2
     },
     {
       "id": "career-3",
-      "type": "id-badge",
-      "title": "Frontend Engineer",
-      "organization": "Creative Agency",
+      "type": "offer-letter",
+      "title": "Software Developer",
+      "organization": "Stulz Digital Solutions GmbH",
       "year": "2023 - Present",
-      "offsetX": 1900,
-      "offsetY": 250,
-      "rotation": 8
+      "offsetX": 1750,
+      "offsetY": 0,
+      "rotation": 0
     }
   ]
 }
