@@ -1,4 +1,10 @@
-import { motion, type PanInfo } from "framer-motion";
+import {
+  animate,
+  motion,
+  motionValue,
+  type MotionValue,
+  type PanInfo,
+} from "framer-motion";
 import { useEffect, useMemo, useRef, useState } from "react";
 import portfolioData from "../data/data.json";
 
@@ -19,20 +25,33 @@ export type JourneyDataType = {
   rotation: number;
 };
 
+type PositionValues = {
+  x: MotionValue<number>;
+  y: MotionValue<number>;
+};
+
+type JourneyRenderable = JourneyDataType & {
+  width: number;
+  height: number;
+  initialX: number;
+  initialY: number;
+};
+
 function getJourneyItemSize(type: string) {
-  if (type === "diploma") {
-    return { width: 288, height: 192 };
-  }
-  if (type === "id-badge") {
-    return { width: 160, height: 224 };
-  }
-  if (type === "offer-letter") {
-    return { width: 256, height: 320 };
-  }
+  if (type === "diploma") return { width: 288, height: 192 };
+  if (type === "id-badge") return { width: 160, height: 224 };
+  if (type === "offer-letter") return { width: 256, height: 320 };
   return { width: 0, height: 0 };
 }
 
-// --- Sub Components for different Artifacts ---
+function createPositionValues(items: JourneyRenderable[]) {
+  return Object.fromEntries(
+    items.map((item) => [
+      item.id,
+      { x: motionValue(item.initialX), y: motionValue(item.initialY) },
+    ]),
+  ) as Record<string, PositionValues>;
+}
 
 function Diploma({ item }: { item: JourneyDataType }) {
   return (
@@ -58,9 +77,7 @@ function Diploma({ item }: { item: JourneyDataType }) {
 function IdBadge({ item }: { item: JourneyDataType }) {
   return (
     <div className="w-40 h-56 bg-white rounded-lg shadow-md border border-gray-200 flex flex-col items-center pt-8 pb-3 relative">
-      {/* Hole punch */}
       <div className="absolute top-2 left-1/2 -translate-x-1/2 w-10 h-2 bg-canvas rounded-full shadow-inner border border-gray-100"></div>
-      {/* Photo */}
       <div className="w-20 h-20 bg-gray-100 rounded-md mb-3 border-2 border-gray-200 overflow-hidden shrink-0">
         <img
           src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${item.id}`}
@@ -84,9 +101,7 @@ function IdBadge({ item }: { item: JourneyDataType }) {
 function OfferLetter({ item }: { item: JourneyDataType }) {
   return (
     <div className="w-64 h-80 bg-paper shadow-md p-6 font-typewriter text-xs text-gray-800 flex flex-col paper-noisy relative overflow-hidden">
-      {/* Crumple effect via overlay */}
       <div className="absolute inset-0 bg-gradient-to-br from-transparent via-black/5 to-transparent pointer-events-none mix-blend-multiply opacity-50"></div>
-
       <div className="border-b border-gray-300 pb-2 mb-4 relative z-10">
         <h3 className="text-lg font-bold uppercase tracking-wider">
           {item.organization}
@@ -125,8 +140,8 @@ function JourneyItem({
   onDragEnd,
 }: {
   item: JourneyDataType;
-  x: number;
-  y: number;
+  x: MotionValue<number>;
+  y: MotionValue<number>;
   index: number;
   onDragStart: () => void;
   onDrag: (offsetX: number, offsetY: number) => void;
@@ -138,20 +153,15 @@ function JourneyItem({
     <motion.div
       drag
       dragMomentum={false}
-      animate={{ x, y, rotate: item.rotation }}
+      animate={{ rotate: item.rotation }}
       transition={
-        isDragging
-          ? { x: { duration: 0 }, y: { duration: 0 } }
-          : { type: "spring", damping: 18, stiffness: 180 }
+        isDragging ? undefined : { type: "spring", damping: 18, stiffness: 180 }
       }
-      whileHover={{
-        scale: 1.02,
-        zIndex: item.type === "diploma" ? 999 : 120,
-      }}
+      whileHover={{ scale: 1.02, zIndex: item.type === "diploma" ? 999 : 120 }}
       whileDrag={{ scale: 1.03, zIndex: 1000, cursor: "grabbing" }}
       className="absolute no-pan pointer-events-auto"
       onPointerDown={(e) => e.stopPropagation()}
-      style={{ zIndex: 10 + (index % 5) }}
+      style={{ zIndex: 10 + (index % 5), x, y }}
       onDragStart={() => {
         setIsDragging(true);
         onDragStart();
@@ -162,11 +172,9 @@ function JourneyItem({
         onDragEnd();
       }}
     >
-      {/* Red Pushpin */}
       <div className="absolute -top-3 left-1/2 -translate-x-1/2 text-2xl z-20 drop-shadow-md pointer-events-none">
         📍
       </div>
-
       {item.type === "diploma" && <Diploma item={item} />}
       {item.type === "id-badge" && <IdBadge item={item} />}
       {item.type === "offer-letter" && <OfferLetter item={item} />}
@@ -175,7 +183,7 @@ function JourneyItem({
 }
 
 function EvidenceBoard({ centerPos, resetSignal = 0 }: EvidenceBoardProps) {
-  const baseItems = useMemo(
+  const baseItems = useMemo<JourneyRenderable[]>(
     () =>
       portfolioData.journey.map((item) => {
         const { width, height } = getJourneyItemSize(item.type);
@@ -190,74 +198,95 @@ function EvidenceBoard({ centerPos, resetSignal = 0 }: EvidenceBoardProps) {
     [centerPos],
   );
 
-  const [positions, setPositions] = useState<Record<string, { x: number; y: number }>>(
-    () =>
-      Object.fromEntries(
-        baseItems.map((item) => [item.id, { x: item.initialX, y: item.initialY }]),
-      ),
-  );
-
+  const positionValues = useMemo(() => createPositionValues(baseItems), [baseItems]);
   const dragStartRef = useRef<Record<string, { x: number; y: number }>>({});
+  const [renderTick, setRenderTick] = useState(0);
+  const framePendingRef = useRef(false);
+
+  const requestRender = () => {
+    if (framePendingRef.current) return;
+    framePendingRef.current = true;
+    window.requestAnimationFrame(() => {
+      framePendingRef.current = false;
+      setRenderTick((prev) => prev + 1);
+    });
+  };
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setPositions(
-      Object.fromEntries(
-        baseItems.map((item) => [item.id, { x: item.initialX, y: item.initialY }]),
-      ),
-    );
-  }, [resetSignal, baseItems]);
+    const controls = [];
+
+    for (const item of baseItems) {
+      const values = positionValues[item.id];
+      if (!values) continue;
+      controls.push(
+        animate(values.x, item.initialX, {
+          type: "spring",
+          damping: 18,
+          stiffness: 180,
+          onUpdate: requestRender,
+        }),
+      );
+      controls.push(
+        animate(values.y, item.initialY, {
+          type: "spring",
+          damping: 18,
+          stiffness: 180,
+          onUpdate: requestRender,
+        }),
+      );
+    }
+    requestRender();
+
+    return () => {
+      controls.forEach((control) => control.stop());
+    };
+  }, [baseItems, positionValues, resetSignal]);
 
   const items = baseItems.map((item) => {
-    const position = positions[item.id] ?? {
-      x: item.initialX,
-      y: item.initialY,
-    };
+    const values = positionValues[item.id];
+    const currentX = values?.x.get() ?? item.initialX;
+    const currentY = values?.y.get() ?? item.initialY;
+
     return {
       ...item,
-      x: position.x,
-      y: position.y,
-      centerX: position.x + item.width / 2,
-      centerY: position.y + item.height / 2,
+      x: currentX,
+      y: currentY,
+      motionX: values.x,
+      motionY: values.y,
+      centerX: currentX + item.width / 2,
+      centerY: currentY + item.height / 2,
     };
   });
 
   const handleItemDragStart = (id: string) => {
-    const current = positions[id];
-    if (current) {
-      dragStartRef.current[id] = current;
-    }
+    const values = positionValues[id];
+    if (!values) return;
+    dragStartRef.current[id] = { x: values.x.get(), y: values.y.get() };
   };
 
   const handleItemDrag = (id: string, offsetX: number, offsetY: number) => {
     const start = dragStartRef.current[id];
-    if (!start) {
-      return;
-    }
+    const values = positionValues[id];
+    if (!start || !values) return;
 
-    setPositions((prev) => ({
-      ...prev,
-      [id]: {
-        x: start.x + offsetX,
-        y: start.y + offsetY,
-      },
-    }));
+    values.x.set(start.x + offsetX);
+    values.y.set(start.y + offsetY);
+    requestRender();
   };
 
   const handleItemDragEnd = (id: string) => {
     delete dragStartRef.current[id];
+    requestRender();
   };
 
   return (
-    <div className="absolute inset-0 pointer-events-none">
-      {/* The Red Yarn SVG Layer */}
+    <div className="absolute inset-0 pointer-events-none" data-tick={renderTick}>
       <svg className="absolute w-full h-full pointer-events-none z-10 overflow-visible">
         {items.map((item, index) => {
           if (index === 0) return null;
           const prev = items[index - 1];
-          // Determine path: add some slight curve or slack to the red yarn
           const midX = (prev.centerX + item.centerX) / 2;
-          const midY = (prev.centerY + item.centerY) / 2 + 50; // Sag of the yarn
+          const midY = (prev.centerY + item.centerY) / 2 + 50;
 
           return (
             <path
@@ -272,18 +301,15 @@ function EvidenceBoard({ centerPos, resetSignal = 0 }: EvidenceBoardProps) {
         })}
       </svg>
 
-      {/* The Artifacts */}
       {items.map((item, index) => (
         <JourneyItem
           key={item.id}
           item={item}
-          x={item.x}
-          y={item.y}
+          x={item.motionX}
+          y={item.motionY}
           index={index}
           onDragStart={() => handleItemDragStart(item.id)}
-          onDrag={(offsetX, offsetY) =>
-            handleItemDrag(item.id, offsetX, offsetY)
-          }
+          onDrag={(offsetX, offsetY) => handleItemDrag(item.id, offsetX, offsetY)}
           onDragEnd={() => handleItemDragEnd(item.id)}
         />
       ))}

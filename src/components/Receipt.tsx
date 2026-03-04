@@ -1,5 +1,6 @@
 import { motion, type PanInfo } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
+import { useDraggableMotion } from "../hooks/useDraggableMotion";
 
 interface ReceiptProps {
   initialX: number;
@@ -28,14 +29,12 @@ export default function Receipt({
   onDragStart,
   onDragEnd,
 }: ReceiptProps) {
-  const [position, setPosition] = useState({ x: initialX, y: initialY });
   const [isDragging, setIsDragging] = useState(false);
-  const dragStartRef = useRef({ x: initialX, y: initialY });
-
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setPosition({ x: initialX, y: initialY });
-  }, [initialX, initialY, resetSignal]);
+  const { x, y, dragStartRef } = useDraggableMotion(
+    initialX,
+    initialY,
+    resetSignal,
+  );
 
   return (
     <motion.div
@@ -43,30 +42,26 @@ export default function Receipt({
       dragMomentum={false}
       whileDrag={{ scale: 1.05, cursor: "grabbing", zIndex: 60, rotate: 0 }}
       whileHover={{ scale: 1.02 }}
-      animate={{ x: position.x, y: position.y, rotate: rotation }}
+      animate={{ rotate: rotation }}
       transition={
-        isDragging
-          ? { x: { duration: 0 }, y: { duration: 0 } }
-          : { type: "spring", damping: 18, stiffness: 180 }
+        isDragging ? undefined : { type: "spring", damping: 18, stiffness: 180 }
       }
       onPointerDown={(e) => e.stopPropagation()}
       onDragStart={() => {
         setIsDragging(true);
-        dragStartRef.current = position;
+        dragStartRef.current = { x: x.get(), y: y.get() };
         onDragStart?.();
       }}
       onDrag={(_, info: PanInfo) => {
-        setPosition({
-          x: dragStartRef.current.x + info.offset.x,
-          y: dragStartRef.current.y + info.offset.y,
-        });
+        x.set(dragStartRef.current.x + info.offset.x);
+        y.set(dragStartRef.current.y + info.offset.y);
       }}
       onDragEnd={() => {
         setIsDragging(false);
         onDragEnd?.();
       }}
       className={`absolute w-72 font-typewriter bg-gray-50 shadow-float p-6 flex flex-col cursor-grab no-pan`}
-      style={{ zIndex: 15 }}
+      style={{ x, y, zIndex: 15 }}
     >
       <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-6 h-6 rounded-full bg-ink z-10" />
       <div className="text-center my-6">
