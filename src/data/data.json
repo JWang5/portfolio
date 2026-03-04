@@ -56,7 +56,7 @@
       { "name": "Figma", "price": "$12.00", "bold": false },
       { "name": "ECharts", "price": "$10.00", "bold": false }
     ],
-    "total": "HIRED",
+    "total": "???",
     "footer": "Thank you for visiting!",
     "offsetX": -670,
     "offsetY": 120,

@@ -1,8 +1,10 @@
-import { motion } from "framer-motion";
+import { motion, type PanInfo } from "framer-motion";
+import { useEffect, useMemo, useRef, useState } from "react";
 import portfolioData from "../data/data.json";
 
 interface EvidenceBoardProps {
   centerPos: number;
+  resetSignal?: number;
 }
 
 export type JourneyDataType = {
@@ -16,6 +18,19 @@ export type JourneyDataType = {
   offsetY: number;
   rotation: number;
 };
+
+function getJourneyItemSize(type: string) {
+  if (type === "diploma") {
+    return { width: 288, height: 192 };
+  }
+  if (type === "id-badge") {
+    return { width: 160, height: 224 };
+  }
+  if (type === "offer-letter") {
+    return { width: 256, height: 320 };
+  }
+  return { width: 0, height: 0 };
+}
 
 // --- Sub Components for different Artifacts ---
 
@@ -105,22 +120,47 @@ function JourneyItem({
   x,
   y,
   index,
+  onDragStart,
+  onDrag,
+  onDragEnd,
 }: {
   item: JourneyDataType;
   x: number;
   y: number;
   index: number;
+  onDragStart: () => void;
+  onDrag: (offsetX: number, offsetY: number) => void;
+  onDragEnd: () => void;
 }) {
+  const [isDragging, setIsDragging] = useState(false);
+
   return (
     <motion.div
-      initial={{ x, y, rotate: item.rotation }}
+      drag
+      dragMomentum={false}
+      animate={{ x, y, rotate: item.rotation }}
+      transition={
+        isDragging
+          ? { x: { duration: 0 }, y: { duration: 0 } }
+          : { type: "spring", damping: 18, stiffness: 180 }
+      }
       whileHover={{
         scale: 1.02,
         zIndex: item.type === "diploma" ? 999 : 120,
       }}
+      whileDrag={{ scale: 1.03, zIndex: 1000, cursor: "grabbing" }}
       className="absolute no-pan pointer-events-auto"
       onPointerDown={(e) => e.stopPropagation()}
       style={{ zIndex: 10 + (index % 5) }}
+      onDragStart={() => {
+        setIsDragging(true);
+        onDragStart();
+      }}
+      onDrag={(_, info: PanInfo) => onDrag(info.offset.x, info.offset.y)}
+      onDragEnd={() => {
+        setIsDragging(false);
+        onDragEnd();
+      }}
     >
       {/* Red Pushpin */}
       <div className="absolute -top-3 left-1/2 -translate-x-1/2 text-2xl z-20 drop-shadow-md pointer-events-none">
@@ -134,34 +174,79 @@ function JourneyItem({
   );
 }
 
-function EvidenceBoard({ centerPos }: EvidenceBoardProps) {
-  const items = portfolioData.journey.map((item) => {
-    // Calculate exact rendered coordinates
-    const x = centerPos + item.offsetX;
-    const y = centerPos + item.offsetY;
+function EvidenceBoard({ centerPos, resetSignal = 0 }: EvidenceBoardProps) {
+  const baseItems = useMemo(
+    () =>
+      portfolioData.journey.map((item) => {
+        const { width, height } = getJourneyItemSize(item.type);
+        return {
+          ...item,
+          width,
+          height,
+          initialX: centerPos + item.offsetX,
+          initialY: centerPos + item.offsetY,
+        };
+      }),
+    [centerPos],
+  );
 
-    // Approximate centers of items based on their types for drawing lines
-    let width = 0;
-    let height = 0;
-    if (item.type === "diploma") {
-      width = 288;
-      height = 192;
-    } else if (item.type === "id-badge") {
-      width = 160;
-      height = 224;
-    } else if (item.type === "offer-letter") {
-      width = 256;
-      height = 320;
-    }
+  const [positions, setPositions] = useState<Record<string, { x: number; y: number }>>(
+    () =>
+      Object.fromEntries(
+        baseItems.map((item) => [item.id, { x: item.initialX, y: item.initialY }]),
+      ),
+  );
 
+  const dragStartRef = useRef<Record<string, { x: number; y: number }>>({});
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setPositions(
+      Object.fromEntries(
+        baseItems.map((item) => [item.id, { x: item.initialX, y: item.initialY }]),
+      ),
+    );
+  }, [resetSignal, baseItems]);
+
+  const items = baseItems.map((item) => {
+    const position = positions[item.id] ?? {
+      x: item.initialX,
+      y: item.initialY,
+    };
     return {
       ...item,
-      x,
-      y,
-      centerX: x + width / 2,
-      centerY: y + height / 2,
+      x: position.x,
+      y: position.y,
+      centerX: position.x + item.width / 2,
+      centerY: position.y + item.height / 2,
     };
   });
+
+  const handleItemDragStart = (id: string) => {
+    const current = positions[id];
+    if (current) {
+      dragStartRef.current[id] = current;
+    }
+  };
+
+  const handleItemDrag = (id: string, offsetX: number, offsetY: number) => {
+    const start = dragStartRef.current[id];
+    if (!start) {
+      return;
+    }
+
+    setPositions((prev) => ({
+      ...prev,
+      [id]: {
+        x: start.x + offsetX,
+        y: start.y + offsetY,
+      },
+    }));
+  };
+
+  const handleItemDragEnd = (id: string) => {
+    delete dragStartRef.current[id];
+  };
 
   return (
     <div className="absolute inset-0 pointer-events-none">
@@ -195,6 +280,11 @@ function EvidenceBoard({ centerPos }: EvidenceBoardProps) {
           x={item.x}
           y={item.y}
           index={index}
+          onDragStart={() => handleItemDragStart(item.id)}
+          onDrag={(offsetX, offsetY) =>
+            handleItemDrag(item.id, offsetX, offsetY)
+          }
+          onDragEnd={() => handleItemDragEnd(item.id)}
         />
       ))}
     </div>

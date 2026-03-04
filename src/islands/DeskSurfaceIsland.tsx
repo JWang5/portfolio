@@ -13,6 +13,7 @@ export default function DeskSurfaceIsland() {
   const [hasMinimizedAtLeastOnce, setHasMinimizedAtLeastOnce] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [isRevealing, setIsRevealing] = useState(false);
+  const [boardResetSignal, setBoardResetSignal] = useState(0);
   const playLampSound = useLampSound();
 
   const loadingDurationMs = 1400;
@@ -46,6 +47,18 @@ export default function DeskSurfaceIsland() {
     };
   }, []);
 
+  useEffect(() => {
+    const handleBoardReset = () => {
+      setActiveItem(null);
+      setBoardResetSignal((signal) => signal + 1);
+    };
+
+    window.addEventListener("desk:reset", handleBoardReset);
+    return () => {
+      window.removeEventListener("desk:reset", handleBoardReset);
+    };
+  }, []);
+
   const handleAboutMinimize = () => {
     setIsAboutMinimized(true);
     setHasMinimizedAtLeastOnce(true);
@@ -66,6 +79,7 @@ export default function DeskSurfaceIsland() {
         isAboutMinimized={isAboutMinimized}
         onAboutMinimize={handleAboutMinimize}
         hasMinimizedAtLeastOnce={hasMinimizedAtLeastOnce}
+        boardResetSignal={boardResetSignal}
       />
 
       <Suspense fallback={null}>

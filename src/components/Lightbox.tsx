@@ -27,7 +27,7 @@ export default function Lightbox({ item, onClose }: LightboxProps) {
       >
         <div className="absolute -top-10 left-12 w-48 h-12 bg-folder rounded-t-xl flex items-center justify-center shadow-inner paper-noisy">
           <span className="font-stamp text-ink text-lg uppercase tracking-widest rotate-[-2deg]">
-            Past Works
+            Past Work
           </span>
         </div>
 

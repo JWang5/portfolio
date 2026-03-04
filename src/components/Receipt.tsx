@@ -1,4 +1,5 @@
-import { motion } from "framer-motion";
+import { motion, type PanInfo } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 
 interface ReceiptProps {
   initialX: number;
@@ -9,6 +10,7 @@ interface ReceiptProps {
   items?: { name: string; price: string; bold?: boolean }[];
   total?: string;
   footer?: string;
+  resetSignal?: number;
   onDragStart?: () => void;
   onDragEnd?: () => void;
 }
@@ -22,19 +24,47 @@ export default function Receipt({
   items = [],
   total,
   footer,
+  resetSignal = 0,
   onDragStart,
   onDragEnd,
 }: ReceiptProps) {
+  const [position, setPosition] = useState({ x: initialX, y: initialY });
+  const [isDragging, setIsDragging] = useState(false);
+  const dragStartRef = useRef({ x: initialX, y: initialY });
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setPosition({ x: initialX, y: initialY });
+  }, [initialX, initialY, resetSignal]);
+
   return (
     <motion.div
       drag
       dragMomentum={false}
       whileDrag={{ scale: 1.05, cursor: "grabbing", zIndex: 60, rotate: 0 }}
       whileHover={{ scale: 1.02 }}
-      initial={{ x: initialX, y: initialY, rotate: rotation }}
+      animate={{ x: position.x, y: position.y, rotate: rotation }}
+      transition={
+        isDragging
+          ? { x: { duration: 0 }, y: { duration: 0 } }
+          : { type: "spring", damping: 18, stiffness: 180 }
+      }
       onPointerDown={(e) => e.stopPropagation()}
-      onDragStart={onDragStart}
-      onDragEnd={onDragEnd}
+      onDragStart={() => {
+        setIsDragging(true);
+        dragStartRef.current = position;
+        onDragStart?.();
+      }}
+      onDrag={(_, info: PanInfo) => {
+        setPosition({
+          x: dragStartRef.current.x + info.offset.x,
+          y: dragStartRef.current.y + info.offset.y,
+        });
+      }}
+      onDragEnd={() => {
+        setIsDragging(false);
+        onDragEnd?.();
+      }}
       className={`absolute w-72 font-typewriter bg-gray-50 shadow-float p-6 flex flex-col cursor-grab no-pan`}
       style={{ zIndex: 15 }}
     >

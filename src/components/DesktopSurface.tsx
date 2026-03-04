@@ -1,4 +1,5 @@
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, type PanInfo } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 import { TransformComponent, TransformWrapper } from "react-zoom-pan-pinch";
 import EvidenceBoard from "../components/EvidenceBoard";
 import NavigationHints from "../components/NavigationHints";
@@ -14,6 +15,7 @@ interface DesktopSurfaceProps {
   isAboutMinimized: boolean;
   onAboutMinimize: () => void;
   hasMinimizedAtLeastOnce: boolean;
+  boardResetSignal: number;
 }
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export default function DesktopSurface({
@@ -21,6 +23,7 @@ export default function DesktopSurface({
   isAboutMinimized,
   onAboutMinimize,
   hasMinimizedAtLeastOnce,
+  boardResetSignal,
 }: DesktopSurfaceProps) {
   const CANVAS_SIZE = 4000;
   const centerPos = CANVAS_SIZE / 2;
@@ -78,6 +81,22 @@ export default function DesktopSurface({
   const backArrowStartY = journeyBackY - 60;
   const backArrowEndX = journeyBackX + 20;
   const backArrowEndY = journeyBackY - 20;
+  const initialPencilX = centerPos - 200;
+  const initialPencilY = centerPos + 200;
+  const [pencilPosition, setPencilPosition] = useState({
+    x: initialPencilX,
+    y: initialPencilY,
+  });
+  const [isPencilDragging, setIsPencilDragging] = useState(false);
+  const pencilDragStartRef = useRef({
+    x: initialPencilX,
+    y: initialPencilY,
+  });
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setPencilPosition({ x: initialPencilX, y: initialPencilY });
+  }, [boardResetSignal, initialPencilX, initialPencilY]);
 
   const focusJourney = (
     setTransform: (
@@ -168,6 +187,7 @@ export default function DesktopSurface({
                   title={note.title}
                   subtitle={note.subtitle}
                   icon={note.icon}
+                  resetSignal={boardResetSignal}
                 />
               ))}
 
@@ -191,6 +211,7 @@ export default function DesktopSurface({
                   rotation={project.rotation}
                   title={project.title}
                   image={project.image}
+                  resetSignal={boardResetSignal}
                   onClick={() =>
                     onOpenItem({
                       type: "project",
@@ -210,21 +231,37 @@ export default function DesktopSurface({
                 items={portfolioData.receipt.items}
                 total={portfolioData.receipt.total}
                 footer={portfolioData.receipt.footer}
+                resetSignal={boardResetSignal}
               />
 
               {/* pencil */}
               <motion.div
                 className="no-pan absolute w-2 h-48 bg-yellow-400 rounded-sm shadow-md"
-                style={{
-                  left: centerPos - 200,
-                  top: centerPos + 200,
-                }}
+                style={{ x: pencilPosition.x, y: pencilPosition.y }}
                 drag
                 dragMomentum={false}
                 whileHover={{ scale: 1.05 }}
                 whileDrag={{ scale: 1.1, cursor: "grabbing", rotate: 45 }}
-                initial={{ rotate: -40 }}
+                animate={{ x: pencilPosition.x, y: pencilPosition.y, rotate: -40 }}
+                transition={
+                  isPencilDragging
+                    ? { x: { duration: 0 }, y: { duration: 0 } }
+                    : { type: "spring", damping: 18, stiffness: 170 }
+                }
                 dragElastic={0.2}
+                onDragStart={() => {
+                  setIsPencilDragging(true);
+                  pencilDragStartRef.current = pencilPosition;
+                }}
+                onDrag={(_, info: PanInfo) => {
+                  setPencilPosition({
+                    x: pencilDragStartRef.current.x + info.offset.x,
+                    y: pencilDragStartRef.current.y + info.offset.y,
+                  });
+                }}
+                onDragEnd={() => {
+                  setIsPencilDragging(false);
+                }}
                 onPointerDown={(e) => e.stopPropagation()}
               >
                 <div className="absolute top-0 w-full h-4 bg-pink-300 rounded-t-sm" />
@@ -232,7 +269,10 @@ export default function DesktopSurface({
                 <div className="absolute bottom-0 w-full h-4 translate-y-full border-l-[4px] border-r-[4px] border-t-[16px] border-l-transparent border-r-transparent border-t-[#E1C699]" />
               </motion.div>
 
-              <EvidenceBoard centerPos={centerPos} />
+              <EvidenceBoard
+                centerPos={centerPos}
+                resetSignal={boardResetSignal}
+              />
 
               <NavigationHints
                 startX={backArrowStartX}

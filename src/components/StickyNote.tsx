@@ -1,4 +1,5 @@
-import { motion } from "framer-motion";
+import { motion, type PanInfo } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 
 interface StickyNoteProps {
   initialX: number;
@@ -7,6 +8,7 @@ interface StickyNoteProps {
   title?: string;
   subtitle?: string;
   icon?: string;
+  resetSignal?: number;
   onDragStart?: () => void;
   onDragEnd?: () => void;
 }
@@ -18,19 +20,47 @@ export default function StickyNote({
   title,
   subtitle,
   icon,
+  resetSignal = 0,
   onDragStart,
   onDragEnd,
 }: StickyNoteProps) {
+  const [position, setPosition] = useState({ x: initialX, y: initialY });
+  const [isDragging, setIsDragging] = useState(false);
+  const dragStartRef = useRef({ x: initialX, y: initialY });
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setPosition({ x: initialX, y: initialY });
+  }, [initialX, initialY, resetSignal]);
+
   return (
     <motion.div
       drag
       dragMomentum={false}
       whileDrag={{ scale: 1.05, cursor: "grabbing", zIndex: 50, rotate: 0 }}
       whileHover={{ scale: 1.02 }}
-      initial={{ x: initialX, y: initialY, rotate: rotation }}
+      animate={{ x: position.x, y: position.y, rotate: rotation }}
+      transition={
+        isDragging
+          ? { x: { duration: 0 }, y: { duration: 0 } }
+          : { type: "spring", damping: 18, stiffness: 180 }
+      }
       onPointerDown={(e) => e.stopPropagation()}
-      onDragStart={onDragStart}
-      onDragEnd={onDragEnd}
+      onDragStart={() => {
+        setIsDragging(true);
+        dragStartRef.current = position;
+        onDragStart?.();
+      }}
+      onDrag={(_, info: PanInfo) => {
+        setPosition({
+          x: dragStartRef.current.x + info.offset.x,
+          y: dragStartRef.current.y + info.offset.y,
+        });
+      }}
+      onDragEnd={() => {
+        setIsDragging(false);
+        onDragEnd?.();
+      }}
       className={`absolute w-64 h-64 font-hand bg-sticky shadow-float p-6 flex flex-col items-center justify-center cursor-grab no-pan`}
       style={{ zIndex: 10 }}
     >
