@@ -1,4 +1,4 @@
-﻿---
+---
 import "@fontsource/space-grotesk/400.css";
 import "@fontsource/space-grotesk/700.css";
 import "@fontsource/courier-prime/400.css";
@@ -8,6 +8,7 @@ import "@fontsource/black-ops-one/400.css";
 import "../index.scss";
 import DeskSurfaceIsland from "../islands/DeskSurfaceIsland";
 import ContactMeIsland from "../islands/ContactMeIsland";
+import SpeedInsights from "@vercel/speed-insights/astro";
 ---
 
 <html lang="en">
@@ -43,5 +44,6 @@ import ContactMeIsland from "../islands/ContactMeIsland";
       <span>Drag to pan</span>
       <span class="border-l border-border pl-2">Click &amp; Drag to move items</span>
     </div>
+    <SpeedInsights />
   </body>
 </html>
