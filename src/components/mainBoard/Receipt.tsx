@@ -1,30 +1,29 @@
 import { motion, type PanInfo } from "framer-motion";
 import { useState } from "react";
-import { useDraggableMotion } from "../hooks/useDraggableMotion";
+import { useDraggableMotion } from "../../hooks/useDraggableMotion";
 
 interface ReceiptProps {
+  data: ReceiptData;
   initialX: number;
   initialY: number;
+  resetSignal?: number;
+  onDragStart?: () => void;
+  onDragEnd?: () => void;
+}
+
+interface ReceiptData {
   rotation: number;
   title?: string;
   subtitle?: string;
   items?: { name: string; price: string; bold?: boolean }[];
   total?: string;
   footer?: string;
-  resetSignal?: number;
-  onDragStart?: () => void;
-  onDragEnd?: () => void;
 }
 
 export default function Receipt({
+  data: { rotation, title, subtitle, items = [], total, footer },
   initialX,
   initialY,
-  rotation,
-  title = "RECEIPT",
-  subtitle,
-  items = [],
-  total,
-  footer,
   resetSignal = 0,
   onDragStart,
   onDragEnd,

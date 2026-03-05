@@ -15,14 +15,12 @@ interface DesktopSurfaceProps {
   onOpenItem: (item: ActiveItem) => void;
   isAboutMinimized: boolean;
   onAboutMinimize: () => void;
-  hasMinimizedAtLeastOnce: boolean;
   boardResetSignal: number;
 }
 export default function DesktopSurface({
   onOpenItem,
   isAboutMinimized,
   onAboutMinimize,
-  hasMinimizedAtLeastOnce,
   boardResetSignal,
 }: DesktopSurfaceProps) {
   const {
@@ -99,7 +97,7 @@ export default function DesktopSurface({
                     initialY={centerPos - 270}
                     rotation={-1}
                     onPinClick={onAboutMinimize}
-                    isRestoring={hasMinimizedAtLeastOnce}
+                    isRestoring={!isAboutMinimized}
                   />
                 )}
               </AnimatePresence>

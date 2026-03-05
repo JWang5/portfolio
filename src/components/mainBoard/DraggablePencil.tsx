@@ -1,6 +1,6 @@
 import { motion, type PanInfo } from "framer-motion";
 import { useState } from "react";
-import { useDraggableMotion } from "../hooks/useDraggableMotion";
+import { useDraggableMotion } from "../../hooks/useDraggableMotion";
 
 interface DraggablePencilProps {
   initialX: number;

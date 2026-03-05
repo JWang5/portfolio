@@ -113,5 +113,14 @@
       "offsetY": 0,
       "rotation": 0
     }
-  ]
+  ],
+  "skillCard": {
+    "offsetX": -680,
+    "offsetY": -270,
+    "rotation": -1
+  },
+  "pencil": {
+    "offsetX": -200,
+    "offsetY": 200
+  }
 }

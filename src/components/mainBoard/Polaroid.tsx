@@ -1,25 +1,27 @@
 import { motion, type PanInfo } from "framer-motion";
 import { useRef, useState } from "react";
-import { useDraggableMotion } from "../hooks/useDraggableMotion";
+import { useDraggableMotion } from "../../hooks/useDraggableMotion";
 
 interface PolaroidProps {
+  data: PolaroidData;
   initialX: number;
   initialY: number;
-  rotation: number;
-  title: string;
-  image: string;
   onClick: () => void;
   resetSignal?: number;
   onDragStart?: () => void;
   onDragEnd?: () => void;
 }
 
+interface PolaroidData {
+  rotation: number;
+  title: string;
+  image: string;
+}
+
 export default function Polaroid({
+  data: { rotation, title, image },
   initialX,
   initialY,
-  rotation,
-  title,
-  image,
   resetSignal = 0,
   onClick,
   onDragStart,

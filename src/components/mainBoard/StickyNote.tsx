@@ -1,26 +1,27 @@
 import { motion, type PanInfo } from "framer-motion";
 import { useState } from "react";
-import { useDraggableMotion } from "../hooks/useDraggableMotion";
+import { useDraggableMotion } from "../../hooks/useDraggableMotion";
 
 interface StickyNoteProps {
+  data: StickyNoteData;
   initialX: number;
   initialY: number;
-  rotation: number;
-  title?: string;
-  subtitle?: string;
-  icon?: string;
   resetSignal?: number;
   onDragStart?: () => void;
   onDragEnd?: () => void;
 }
 
+interface StickyNoteData {
+  rotation: number;
+  title?: string;
+  subtitle?: string;
+  icon?: React.ReactNode;
+}
+
 export default function StickyNote({
+  data: { rotation, title, subtitle, icon },
   initialX,
   initialY,
-  rotation,
-  title,
-  subtitle,
-  icon,
   resetSignal = 0,
   onDragStart,
   onDragEnd,
