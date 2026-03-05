@@ -1,4 +1,4 @@
-import type { JourneyDataType } from "./types";
+import type { JourneyDataType } from "../../types/JourneyDataType";
 
 export default function OfferLetter({ item }: { item: JourneyDataType }) {
   return (

@@ -1,4 +1,4 @@
-import type { Bounds, Target } from "./model/types";
+import type { Bounds, Target } from "../types/layout";
 
 export function getBounds(targets: Target[]): Bounds {
     const minX = Math.min(...targets.map((item) => item.x));

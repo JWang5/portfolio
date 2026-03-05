@@ -1,9 +1,7 @@
 import { useMemo } from "react";
 import portfolioData from "../data/data.json";
-import type { Target } from "./model/types";
 import { CENTER_POSITION, ITEM_SIZES } from "../data/constants";
-
-type TargetType = "main" | "journey";
+import type { Target, TargetType } from "../types/layout";
 
 export default function useGetTargets(type: TargetType, journeyShiftX = 0): Target[] {
   return useMemo(() => {

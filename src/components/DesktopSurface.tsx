@@ -1,15 +1,21 @@
 import { AnimatePresence } from "framer-motion";
 import { TransformComponent, TransformWrapper } from "react-zoom-pan-pinch";
-import DraggablePencil from "./DraggablePencil";
-import EvidenceBoard from "./EvidenceBoard";
+import DraggablePencil from "./mainBoard/DraggablePencil";
+import EvidenceBoard from "./journey/EvidenceBoard";
 import NavigationHints from "./NavigationHints";
-import Polaroid from "./Polaroid";
-import Receipt from "./Receipt";
-import SkillsCard from "./SkillsCard";
-import StickyNote from "./StickyNote";
+import Polaroid from "./mainBoard/Polaroid";
+import Receipt from "./mainBoard/Receipt";
+import SkillsCard from "./mainBoard/SkillsCard";
+import StickyNote from "./mainBoard/StickyNote";
 import portfolioData from "../data/data.json";
 import type { ActiveItem } from "../types/portfolio";
-import { useDesktopSurfaceLayout } from "../hooks/useDesktopSurfaceLayout";
+import {
+  CANVAS_SIZE,
+  CENTER_POSITION,
+  JOURNEY_SHIFT_X,
+} from "../data/constants";
+import useNavigationHintPos from "../hooks/useNavigationHintPos";
+import { useCameraView } from "../hooks/useCameraView";
 
 interface DesktopSurfaceProps {
   onOpenItem: (item: ActiveItem) => void;
@@ -23,15 +29,12 @@ export default function DesktopSurface({
   onAboutMinimize,
   boardResetSignal,
 }: DesktopSurfaceProps) {
-  const {
-    CANVAS_SIZE,
-    centerPos,
-    journeyHint,
-    backHint,
-    focusJourney,
-    focusMainContent,
-    resetView,
-  } = useDesktopSurfaceLayout();
+  const { focusBoard: focusMain } = useCameraView("main", 0);
+  const { focusBoard: focusJourney } = useCameraView(
+    "journey",
+    JOURNEY_SHIFT_X,
+  );
+  const { journeyHint } = useNavigationHintPos();
 
   return (
     <TransformWrapper
@@ -40,7 +43,7 @@ export default function DesktopSurface({
       maxScale={4}
       centerOnInit={false}
       onInit={(utils) => {
-        focusMainContent(utils.setTransform, 0);
+        focusMain(utils.setTransform, 0);
       }}
       limitToBounds={false}
       panning={{
@@ -80,12 +83,9 @@ export default function DesktopSurface({
               {portfolioData.stickyNotes.map((note) => (
                 <StickyNote
                   key={note.id}
-                  initialX={centerPos + note.offsetX}
-                  initialY={centerPos + note.offsetY}
-                  rotation={note.rotation}
-                  title={note.title}
-                  subtitle={note.subtitle}
-                  icon={note.icon}
+                  data={note}
+                  initialX={CENTER_POSITION + note.offsetX}
+                  initialY={CENTER_POSITION + note.offsetY}
                   resetSignal={boardResetSignal}
                 />
               ))}
@@ -93,9 +93,9 @@ export default function DesktopSurface({
               <AnimatePresence>
                 {!isAboutMinimized && (
                   <SkillsCard
-                    initialX={centerPos - 680}
-                    initialY={centerPos - 270}
-                    rotation={-1}
+                    initialX={CENTER_POSITION + portfolioData.skillCard.offsetX}
+                    initialY={CENTER_POSITION + portfolioData.skillCard.offsetY}
+                    rotation={portfolioData.skillCard.rotation}
                     onPinClick={onAboutMinimize}
                     isRestoring={!isAboutMinimized}
                   />
@@ -105,11 +105,9 @@ export default function DesktopSurface({
               {portfolioData.projects.map((project) => (
                 <Polaroid
                   key={project.id}
-                  initialX={centerPos + project.offsetX}
-                  initialY={centerPos + project.offsetY}
-                  rotation={project.rotation}
-                  title={project.title}
-                  image={project.image}
+                  data={project}
+                  initialX={CENTER_POSITION + project.offsetX}
+                  initialY={CENTER_POSITION + project.offsetY}
                   resetSignal={boardResetSignal}
                   onClick={() =>
                     onOpenItem({
@@ -122,42 +120,23 @@ export default function DesktopSurface({
               ))}
 
               <Receipt
-                initialX={centerPos + portfolioData.receipt.offsetX}
-                initialY={centerPos + portfolioData.receipt.offsetY}
-                rotation={portfolioData.receipt.rotation}
-                title={portfolioData.receipt.title}
-                subtitle={portfolioData.receipt.subtitle}
-                items={portfolioData.receipt.items}
-                total={portfolioData.receipt.total}
-                footer={portfolioData.receipt.footer}
+                data={portfolioData.receipt}
+                initialX={CENTER_POSITION + portfolioData.receipt.offsetX}
+                initialY={CENTER_POSITION + portfolioData.receipt.offsetY}
                 resetSignal={boardResetSignal}
               />
 
               <DraggablePencil
-                initialX={centerPos - 200}
-                initialY={centerPos + 200}
+                initialX={CENTER_POSITION + portfolioData.pencil.offsetX}
+                initialY={CENTER_POSITION + portfolioData.pencil.offsetY}
                 resetSignal={boardResetSignal}
               />
 
               <EvidenceBoard
-                centerPos={centerPos}
+                centerPos={CENTER_POSITION}
                 resetSignal={boardResetSignal}
+                setTransform={setTransform}
               />
-
-              <NavigationHints
-                startX={backHint.startX}
-                startY={backHint.startY}
-                endX={backHint.endX}
-                endY={backHint.endY}
-                label="back"
-                bend={40}
-                onJourneyClick={() => resetView(setTransform)}
-              />
-
-              {/* <SecretStash
-              initialX={centerPos + 1000}
-              initialY={centerPos - 800}
-            /> */}
             </div>
           </TransformComponent>
         </>

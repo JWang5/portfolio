@@ -1,4 +1,4 @@
-import type { JourneyDataType } from "./types";
+import type { JourneyDataType } from "../../types/JourneyDataType";
 
 export default function IdBadge({ item }: { item: JourneyDataType }) {
   return (
