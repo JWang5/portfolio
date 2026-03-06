@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { AnimatePresence } from "framer-motion";
 import { TransformComponent, TransformWrapper } from "react-zoom-pan-pinch";
 import DraggablePencil from "./mainBoard/DraggablePencil";
@@ -17,6 +18,7 @@ import {
 } from "../data/constants";
 import useNavigationHintPos from "../hooks/useNavigationHintPos";
 import { useCameraView } from "../hooks/useCameraView";
+import type { SetTransformFn, TargetType } from "../types/layout";
 
 interface DesktopSurfaceProps {
   onOpenItem: (item: ActiveItem) => void;
@@ -24,6 +26,39 @@ interface DesktopSurfaceProps {
   onAboutMinimize: () => void;
   boardResetSignal: number;
 }
+
+function CameraViewportSync({
+  activeView,
+  focusMain,
+  focusJourney,
+  setTransform,
+}: {
+  activeView: TargetType;
+  focusMain: (setTransform: SetTransformFn, animationTime?: number) => void;
+  focusJourney: (setTransform: SetTransformFn, animationTime?: number) => void;
+  setTransform: SetTransformFn;
+}) {
+  useEffect(() => {
+    const syncCamera = () => {
+      if (activeView === "journey") {
+        focusJourney(setTransform, 0);
+        return;
+      }
+
+      focusMain(setTransform, 0);
+    };
+
+    syncCamera();
+    window.addEventListener("resize", syncCamera);
+
+    return () => {
+      window.removeEventListener("resize", syncCamera);
+    };
+  }, [activeView, focusJourney, focusMain, setTransform]);
+
+  return null;
+}
+
 export default function DesktopSurface({
   onOpenItem,
   isAboutMinimized,
@@ -35,6 +70,7 @@ export default function DesktopSurface({
     "journey",
     JOURNEY_SHIFT_X,
   );
+  const [activeView, setActiveView] = useState<TargetType>("main");
   const { journeyHint } = useNavigationHintPos();
   const { backHint } = useNavigationHintPos();
 
@@ -56,6 +92,12 @@ export default function DesktopSurface({
     >
       {({ setTransform }) => (
         <>
+          <CameraViewportSync
+            activeView={activeView}
+            focusMain={focusMain}
+            focusJourney={focusJourney}
+            setTransform={setTransform}
+          />
           <TransformComponent
             wrapperStyle={{
               width: "100%",
@@ -78,6 +120,7 @@ export default function DesktopSurface({
                 label="my journey"
                 bend={60}
                 onJourneyClick={() => {
+                  setActiveView("journey");
                   focusJourney(setTransform);
                 }}
               />
@@ -147,7 +190,10 @@ export default function DesktopSurface({
               endY={backHint.endY}
               label="back"
               bend={40}
-              onJourneyClick={() => focusMain(setTransform)}
+              onJourneyClick={() => {
+                setActiveView("main");
+                focusMain(setTransform);
+              }}
             />
           </TransformComponent>
         </>
