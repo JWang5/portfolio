@@ -1,129 +1,88 @@
-import { AnimatePresence, motion } from "framer-motion";
+import { useEffect, useState } from "react";
+import { AnimatePresence } from "framer-motion";
 import { TransformComponent, TransformWrapper } from "react-zoom-pan-pinch";
-import EvidenceBoard from "../components/EvidenceBoard";
-import NavigationHints from "../components/NavigationHints";
-import Polaroid from "../components/Polaroid";
-import Receipt from "../components/Receipt";
-import SkillsCard from "../components/SkillsCard";
-import StickyNote from "../components/StickyNote";
+import DraggablePencil from "./mainBoard/DraggablePencil";
+import EvidenceBoard from "./journey/EvidenceBoard";
+import NavigationHints from "./NavigationHints";
+import Polaroid from "./mainBoard/Polaroid";
+import Receipt from "./mainBoard/Receipt";
+import SkillsCard from "./mainBoard/SkillsCard";
+import StickyNote from "./mainBoard/StickyNote";
 import portfolioData from "../data/data.json";
 import type { ActiveItem } from "../types/portfolio";
+import {
+  CANVAS_SIZE,
+  CENTER_POSITION,
+  HEADER_HEIGHT,
+  JOURNEY_SHIFT_X,
+} from "../data/constants";
+import useNavigationHintPos from "../hooks/useNavigationHintPos";
+import { useCameraView } from "../hooks/useCameraView";
+import type { SetTransformFn, TargetType } from "../types/layout";
 
 interface DesktopSurfaceProps {
   onOpenItem: (item: ActiveItem) => void;
   isAboutMinimized: boolean;
   onAboutMinimize: () => void;
-  hasMinimizedAtLeastOnce: boolean;
+  boardResetSignal: number;
 }
-/* eslint-disable @typescript-eslint/no-explicit-any */
+
+function CameraViewportSync({
+  activeView,
+  focusMain,
+  focusJourney,
+  setTransform,
+}: {
+  activeView: TargetType;
+  focusMain: (setTransform: SetTransformFn, animationTime?: number) => void;
+  focusJourney: (setTransform: SetTransformFn, animationTime?: number) => void;
+  setTransform: SetTransformFn;
+}) {
+  useEffect(() => {
+    const syncCamera = () => {
+      if (activeView === "journey") {
+        focusJourney(setTransform, 0);
+        return;
+      }
+
+      focusMain(setTransform, 0);
+    };
+
+    syncCamera();
+    window.addEventListener("resize", syncCamera);
+
+    return () => {
+      window.removeEventListener("resize", syncCamera);
+    };
+  }, [activeView, focusJourney, focusMain, setTransform]);
+
+  return null;
+}
+
 export default function DesktopSurface({
   onOpenItem,
   isAboutMinimized,
   onAboutMinimize,
-  hasMinimizedAtLeastOnce,
+  boardResetSignal,
 }: DesktopSurfaceProps) {
-  const CANVAS_SIZE = 4000;
-  const centerPos = CANVAS_SIZE / 2;
-
-  const journeyTargets = portfolioData.journey.map((item) => {
-    const x = centerPos + item.offsetX;
-    const y = centerPos + item.offsetY;
-
-    let width = 0;
-    let height = 0;
-    if (item.type === "diploma") {
-      width = 288;
-      height = 192;
-    } else if (item.type === "id-badge") {
-      width = 160;
-      height = 224;
-    } else if (item.type === "offer-letter") {
-      width = 256;
-      height = 320;
-    }
-
-    return {
-      x,
-      y,
-      width,
-      height,
-    };
-  });
-
-  const journeyMinX = Math.min(...journeyTargets.map((item) => item.x));
-  const journeyMinY = Math.min(...journeyTargets.map((item) => item.y));
-  const journeyMaxX = Math.max(
-    ...journeyTargets.map((item) => item.x + item.width),
+  const { focusBoard: focusMain } = useCameraView("main", 0, HEADER_HEIGHT);
+  const { focusBoard: focusJourney } = useCameraView(
+    "journey",
+    JOURNEY_SHIFT_X,
   );
-  const journeyMaxY = Math.max(
-    ...journeyTargets.map((item) => item.y + item.height),
-  );
-  const journeyTargetX = (journeyMinX + journeyMaxX) / 2;
-  const journeyTargetY = (journeyMinY + journeyMaxY) / 2;
-
-  const hintStartX = centerPos + 360;
-  const hintStartY = centerPos + 250;
-  const hintTargetX = journeyTargetX;
-  const hintTargetY = journeyTargetY + 80;
-  const hintVectorX = hintTargetX - hintStartX;
-  const hintVectorY = hintTargetY - hintStartY;
-  const hintVectorLength = Math.hypot(hintVectorX, hintVectorY) || 1;
-  const hintLength = 200;
-  const hintEndX = hintStartX + (hintVectorX / hintVectorLength) * hintLength;
-  const hintEndY = hintStartY + (hintVectorY / hintVectorLength) * hintLength;
-
-  const journeyBackX = journeyTargetX - 550;
-  const journeyBackY = journeyTargetY + 200;
-  const backArrowStartX = journeyBackX + 160;
-  const backArrowStartY = journeyBackY - 60;
-  const backArrowEndX = journeyBackX + 20;
-  const backArrowEndY = journeyBackY - 20;
-
-  const focusJourney = (
-    setTransform: (
-      newPositionX: number,
-      newPositionY: number,
-      newScale: number,
-      animationTime?: number,
-      animationType?: any,
-    ) => void,
-  ) => {
-    const viewWidth = window.innerWidth;
-    const viewHeight = window.innerHeight;
-    const headerHeight =
-      document.querySelector("header")?.getBoundingClientRect().height ?? 0;
-    const viewportCenterY = viewHeight / 2 + headerHeight / 2;
-    const nextScale = 1;
-    const nextX = -(journeyTargetX * nextScale - viewWidth / 2);
-    const nextY = -(journeyTargetY * nextScale - viewportCenterY);
-
-    setTransform(nextX, nextY, nextScale, 800, "easeOut");
-  };
-
-  const resetView = (
-    setTransform: (
-      newPositionX: number,
-      newPositionY: number,
-      newScale: number,
-      animationTime?: number,
-      animationType?: any,
-    ) => void,
-  ) => {
-    const viewWidth = window.innerWidth;
-    const viewHeight = window.innerHeight;
-    const nextScale = 1;
-    const nextX = -(centerPos * nextScale - viewWidth / 2);
-    const nextY = -(centerPos * nextScale - viewHeight / 2);
-
-    setTransform(nextX, nextY, nextScale, 800, "easeOut");
-  };
+  const [activeView, setActiveView] = useState<TargetType>("main");
+  const { journeyHint } = useNavigationHintPos();
+  const { backHint } = useNavigationHintPos();
 
   return (
     <TransformWrapper
       initialScale={1}
       minScale={0.1}
       maxScale={4}
-      centerOnInit={true}
+      centerOnInit={false}
+      onInit={(utils) => {
+        focusMain(utils.setTransform, 0);
+      }}
       limitToBounds={false}
       panning={{
         velocityDisabled: true,
@@ -133,6 +92,12 @@ export default function DesktopSurface({
     >
       {({ setTransform }) => (
         <>
+          <CameraViewportSync
+            activeView={activeView}
+            focusMain={focusMain}
+            focusJourney={focusJourney}
+            setTransform={setTransform}
+          />
           <TransformComponent
             wrapperStyle={{
               width: "100%",
@@ -148,13 +113,14 @@ export default function DesktopSurface({
               style={{ width: CANVAS_SIZE, height: CANVAS_SIZE }}
             >
               <NavigationHints
-                startX={hintStartX}
-                startY={hintStartY}
-                endX={hintEndX}
-                endY={hintEndY}
+                startX={journeyHint.startX}
+                startY={journeyHint.startY}
+                endX={journeyHint.endX}
+                endY={journeyHint.endY}
                 label="my journey"
                 bend={60}
                 onJourneyClick={() => {
+                  setActiveView("journey");
                   focusJourney(setTransform);
                 }}
               />
@@ -162,23 +128,21 @@ export default function DesktopSurface({
               {portfolioData.stickyNotes.map((note) => (
                 <StickyNote
                   key={note.id}
-                  initialX={centerPos + note.offsetX}
-                  initialY={centerPos + note.offsetY}
-                  rotation={note.rotation}
-                  title={note.title}
-                  subtitle={note.subtitle}
-                  icon={note.icon}
+                  data={note}
+                  initialX={CENTER_POSITION + note.offsetX}
+                  initialY={CENTER_POSITION + note.offsetY}
+                  resetSignal={boardResetSignal}
                 />
               ))}
 
               <AnimatePresence>
                 {!isAboutMinimized && (
                   <SkillsCard
-                    initialX={centerPos - 680}
-                    initialY={centerPos - 270}
-                    rotation={-1}
+                    initialX={CENTER_POSITION + portfolioData.skillCard.offsetX}
+                    initialY={CENTER_POSITION + portfolioData.skillCard.offsetY}
+                    rotation={portfolioData.skillCard.rotation}
                     onPinClick={onAboutMinimize}
-                    isRestoring={hasMinimizedAtLeastOnce}
+                    isRestoring={!isAboutMinimized}
                   />
                 )}
               </AnimatePresence>
@@ -186,11 +150,10 @@ export default function DesktopSurface({
               {portfolioData.projects.map((project) => (
                 <Polaroid
                   key={project.id}
-                  initialX={centerPos + project.offsetX}
-                  initialY={centerPos + project.offsetY}
-                  rotation={project.rotation}
-                  title={project.title}
-                  image={project.image}
+                  data={project}
+                  initialX={CENTER_POSITION + project.offsetX}
+                  initialY={CENTER_POSITION + project.offsetY}
+                  resetSignal={boardResetSignal}
                   onClick={() =>
                     onOpenItem({
                       type: "project",
@@ -202,53 +165,36 @@ export default function DesktopSurface({
               ))}
 
               <Receipt
-                initialX={centerPos + portfolioData.receipt.offsetX}
-                initialY={centerPos + portfolioData.receipt.offsetY}
-                rotation={portfolioData.receipt.rotation}
-                title={portfolioData.receipt.title}
-                subtitle={portfolioData.receipt.subtitle}
-                items={portfolioData.receipt.items}
-                total={portfolioData.receipt.total}
-                footer={portfolioData.receipt.footer}
+                data={portfolioData.receipt}
+                initialX={CENTER_POSITION + portfolioData.receipt.offsetX}
+                initialY={CENTER_POSITION + portfolioData.receipt.offsetY}
+                resetSignal={boardResetSignal}
               />
 
-              {/* pencil */}
-              <motion.div
-                className="no-pan absolute w-2 h-48 bg-yellow-400 rounded-sm shadow-md"
-                style={{
-                  left: centerPos - 200,
-                  top: centerPos + 200,
-                }}
-                drag
-                dragMomentum={false}
-                whileHover={{ scale: 1.05 }}
-                whileDrag={{ scale: 1.1, cursor: "grabbing", rotate: 45 }}
-                initial={{ rotate: -40 }}
-                dragElastic={0.2}
-                onPointerDown={(e) => e.stopPropagation()}
-              >
-                <div className="absolute top-0 w-full h-4 bg-pink-300 rounded-t-sm" />
-                <div className="absolute top-4 w-full h-2 bg-gray-400" />
-                <div className="absolute bottom-0 w-full h-4 translate-y-full border-l-[4px] border-r-[4px] border-t-[16px] border-l-transparent border-r-transparent border-t-[#E1C699]" />
-              </motion.div>
-
-              <EvidenceBoard centerPos={centerPos} />
-
-              <NavigationHints
-                startX={backArrowStartX}
-                startY={backArrowStartY}
-                endX={backArrowEndX}
-                endY={backArrowEndY}
-                label="back"
-                bend={40}
-                onJourneyClick={() => resetView(setTransform)}
+              <DraggablePencil
+                initialX={CENTER_POSITION + portfolioData.pencil.offsetX}
+                initialY={CENTER_POSITION + portfolioData.pencil.offsetY}
+                resetSignal={boardResetSignal}
               />
 
-              {/* <SecretStash
-              initialX={centerPos + 1000}
-              initialY={centerPos - 800}
-            /> */}
+              <EvidenceBoard
+                centerPos={CENTER_POSITION}
+                resetSignal={boardResetSignal}
+                setTransform={setTransform}
+              />
             </div>
+            <NavigationHints
+              startX={backHint.startX}
+              startY={backHint.startY}
+              endX={backHint.endX}
+              endY={backHint.endY}
+              label="back"
+              bend={40}
+              onJourneyClick={() => {
+                setActiveView("main");
+                focusMain(setTransform);
+              }}
+            />
           </TransformComponent>
         </>
       )}

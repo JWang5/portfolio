@@ -40,9 +40,16 @@ import SpeedInsights from "@vercel/speed-insights/astro";
 
     <DeskSurfaceIsland client:load />
 
-    <div class="text-sm text-muted font-typewriter fixed bottom-6 left-6 flex space-x-2 bg-white/70 backdrop-blur-md px-4 py-2 rounded-lg border border-gray-200 z-[70]">
+    <div class="text-sm text-muted font-typewriter fixed bottom-6 left-6 flex items-center space-x-3 bg-white/70 backdrop-blur-md px-4 py-2 rounded-lg border border-gray-200 z-[70]">
       <span>Drag to pan</span>
       <span class="border-l border-border pl-2">Click &amp; Drag to move items</span>
+      <button
+        type="button"
+        class="border-l border-border pl-3 text-ink hover:text-blueInk transition-colors"
+        onclick="window.dispatchEvent(new Event('desk:reset'))"
+      >
+        Reset board
+      </button>
     </div>
     <SpeedInsights />
   </body>
