@@ -3,7 +3,7 @@ import portfolioData from "../data/data.json";
 import { CENTER_POSITION, ITEM_SIZES } from "../data/constants";
 import type { Target, TargetType } from "../types/layout";
 
-export default function useGetTargets(type: TargetType, journeyShiftX = 0): Target[] {
+export default function useGetTargets(type: TargetType, shiftX = 0): Target[] {
   return useMemo(() => {
     // flatten data
     const data = JSON.parse(JSON.stringify(portfolioData));
@@ -20,11 +20,11 @@ export default function useGetTargets(type: TargetType, journeyShiftX = 0): Targ
       const size = ITEM_SIZES[item.type as keyof typeof ITEM_SIZES] ||
         { width: 0, height: 0 };
       return {
-        x: CENTER_POSITION + item.offsetX + journeyShiftX,
+        x: CENTER_POSITION + item.offsetX + shiftX,
         y: CENTER_POSITION + item.offsetY,
         width: size.width,
         height: size.height,
       };
     });
-  }, [journeyShiftX, type]);
+  }, [shiftX, type]);
 }

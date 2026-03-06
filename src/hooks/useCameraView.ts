@@ -1,10 +1,10 @@
 import { useCallback, useMemo } from "react";
 import { HEADER_HEIGHT } from "../data/constants";
+import type { SetTransformFn, TargetType } from "../types/layout";
 import { getBounds } from "./useGetBounds";
 import useGetTargets from "./useGetTargets";
-import type { SetTransformFn, TargetType } from "../types/layout";
 
-export function useCameraView(type: TargetType, shiftX: number) {
+export function useCameraView(type: TargetType, shiftX: number, shiftY = 0) {
 
   const targets = useGetTargets(type, shiftX);
   const bounds = useMemo(() => getBounds(targets), [targets]);
@@ -20,11 +20,11 @@ export function useCameraView(type: TargetType, shiftX: number) {
       const nextScale = 1;
 
       const nextX = -(bounds.centerX * nextScale - viewWidth / 2);
-      const nextY = HEADER_HEIGHT - (bounds.centerY * nextScale - viewportCenterY);
+      const nextY = - (bounds.centerY * nextScale - viewportCenterY - shiftY);
 
       setTransform(nextX, nextY, nextScale, animationTime, "easeOut");
     },
-    [bounds.centerX, bounds.centerY],
+    [bounds.centerX, bounds.centerY, shiftY],
   );
 
   return {

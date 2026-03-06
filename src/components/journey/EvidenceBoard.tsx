@@ -7,14 +7,11 @@ import {
 } from "framer-motion";
 import { useEffect, useMemo, useRef, useState } from "react";
 import portfolioData from "../../data/data.json";
-import { useCameraView } from "../../hooks/useCameraView";
 import useJourneyItemLayout from "../../hooks/useJourneyItemLayout";
-import useNavigationHintPos from "../../hooks/useNavigationHintPos";
-import NavigationHints from "../NavigationHints";
+import type { JourneyDataType } from "../../types/JourneyDataType";
 import Diploma from "./Diploma";
 import IdBadge from "./IdBadge";
 import OfferLetter from "./OfferLetter";
-import type { JourneyDataType } from "../../types/JourneyDataType";
 
 interface EvidenceBoardProps {
   centerPos: number;
@@ -96,11 +93,8 @@ function JourneyItem({
 export default function EvidenceBoard({
   centerPos,
   resetSignal = 0,
-  setTransform,
 }: EvidenceBoardProps) {
-  const { backHint } = useNavigationHintPos();
   const { getJourneyItemSize } = useJourneyItemLayout();
-  const { focusBoard } = useCameraView("main", 0);
 
   const baseItems = useMemo<JourneyRenderable[]>(
     () =>
@@ -135,7 +129,7 @@ export default function EvidenceBoard({
   };
 
   useEffect(() => {
-    const controls = [];
+    const controls: ReturnType<typeof animate>[] = [];
 
     for (const item of baseItems) {
       const values = positionValues[item.id];
@@ -240,15 +234,6 @@ export default function EvidenceBoard({
           onDragEnd={() => handleItemDragEnd(item.id)}
         />
       ))}
-      <NavigationHints
-        startX={backHint.startX}
-        startY={backHint.startY}
-        endX={backHint.endX}
-        endY={backHint.endY}
-        label="back"
-        bend={40}
-        onJourneyClick={() => focusBoard(setTransform)}
-      />
     </div>
   );
 }

@@ -12,6 +12,7 @@ import type { ActiveItem } from "../types/portfolio";
 import {
   CANVAS_SIZE,
   CENTER_POSITION,
+  HEADER_HEIGHT,
   JOURNEY_SHIFT_X,
 } from "../data/constants";
 import useNavigationHintPos from "../hooks/useNavigationHintPos";
@@ -29,12 +30,13 @@ export default function DesktopSurface({
   onAboutMinimize,
   boardResetSignal,
 }: DesktopSurfaceProps) {
-  const { focusBoard: focusMain } = useCameraView("main", 0);
+  const { focusBoard: focusMain } = useCameraView("main", 0, HEADER_HEIGHT);
   const { focusBoard: focusJourney } = useCameraView(
     "journey",
     JOURNEY_SHIFT_X,
   );
   const { journeyHint } = useNavigationHintPos();
+  const { backHint } = useNavigationHintPos();
 
   return (
     <TransformWrapper
@@ -138,6 +140,15 @@ export default function DesktopSurface({
                 setTransform={setTransform}
               />
             </div>
+            <NavigationHints
+              startX={backHint.startX}
+              startY={backHint.startY}
+              endX={backHint.endX}
+              endY={backHint.endY}
+              label="back"
+              bend={40}
+              onJourneyClick={() => focusMain(setTransform)}
+            />
           </TransformComponent>
         </>
       )}
