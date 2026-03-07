@@ -50,6 +50,13 @@ import SpeedInsights from "@vercel/speed-insights/astro";
       >
         Reset board
       </button>
+      <button
+        type="button"
+        class="border-l border-border pl-3 text-ink hover:text-blueInk transition-colors"
+        onclick="window.dispatchEvent(new Event('desk:reset-camera'))"
+      >
+        Reset camera
+      </button>
     </div>
     <SpeedInsights />
   </body>

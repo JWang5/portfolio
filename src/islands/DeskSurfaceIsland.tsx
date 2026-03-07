@@ -3,6 +3,7 @@ import { lazy, Suspense, useEffect, useState } from "react";
 import DesktopSurface from "../components/DesktopSurface";
 import LoadingScene from "../components/LoadingScene";
 import type { ActiveItem } from "../types/portfolio";
+import type { TargetType } from "../types/layout";
 
 const Lightbox = lazy(() => import("../components/Lightbox"));
 
@@ -17,6 +18,8 @@ export default function DeskSurfaceIsland() {
   >("loading");
   // reset board signal
   const [boardResetSignal, setBoardResetSignal] = useState(0);
+  const [cameraResetSignal, setCameraResetSignal] = useState(0);
+  const [activeView, setActiveView] = useState<TargetType>("main");
 
   const loadingDurationMs = 1400;
   const revealDurationMs = 700;
@@ -55,9 +58,16 @@ export default function DeskSurfaceIsland() {
       setBoardResetSignal((signal) => signal + 1);
     };
 
+    const handleCameraReset = () => {
+      setActiveView("main");
+      setCameraResetSignal((signal) => signal + 1);
+    };
+
     window.addEventListener("desk:reset", handleBoardReset);
+    window.addEventListener("desk:reset-camera", handleCameraReset);
     return () => {
       window.removeEventListener("desk:reset", handleBoardReset);
+      window.removeEventListener("desk:reset-camera", handleCameraReset);
     };
   }, []);
 
@@ -79,6 +89,9 @@ export default function DeskSurfaceIsland() {
         isAboutMinimized={isAboutMinimized}
         onAboutMinimize={handleAboutMinimize}
         boardResetSignal={boardResetSignal}
+        cameraResetSignal={cameraResetSignal}
+        activeView={activeView}
+        onActiveViewChange={setActiveView}
       />
 
       <Suspense fallback={null}>
