@@ -137,7 +137,12 @@ export default function DesktopSurface({
                 left: 0,
                 cursor: "grab",
               }}
-              contentStyle={{ width: CANVAS_SIZE, height: CANVAS_SIZE }}
+              contentStyle={{
+                width: CANVAS_SIZE,
+                height: CANVAS_SIZE,
+                position: "relative",
+                display: "block",
+              }}
             >
               <div
                 className="paper-noisy bg-canvas cursor-grab active:cursor-grabbing relative"
@@ -230,19 +235,20 @@ export default function DesktopSurface({
                   resetSignal={boardResetSignal}
                   setTransform={setTransform}
                 />
+
+                <NavigationHints
+                  startX={backHint.startX}
+                  startY={backHint.startY}
+                  endX={backHint.endX}
+                  endY={backHint.endY}
+                  label="back"
+                  bend={40}
+                  onJourneyClick={() => {
+                    onActiveViewChange("main");
+                    focusMain(setTransform);
+                  }}
+                />
               </div>
-              <NavigationHints
-                startX={backHint.startX}
-                startY={backHint.startY}
-                endX={backHint.endX}
-                endY={backHint.endY}
-                label="back"
-                bend={40}
-                onJourneyClick={() => {
-                  onActiveViewChange("main");
-                  focusMain(setTransform);
-                }}
-              />
             </TransformComponent>
           </>
         );

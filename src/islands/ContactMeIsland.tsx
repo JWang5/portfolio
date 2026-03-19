@@ -1,16 +1,12 @@
-﻿import { lazy, Suspense, useEffect, useRef, useState } from "react";
-
-const BusinessCardModal = lazy(() => import("../components/BusinessCardModal"));
+import { useEffect, useRef, useState } from "react";
+import BusinessCardModal from "../components/BusinessCardModal";
 
 export default function ContactMeIsland() {
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [hasLoadedModal, setHasLoadedModal] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!isModalOpen) {
-      return;
-    }
+    if (!isModalOpen) return;
 
     const handleClickOutside = (event: MouseEvent) => {
       if (
@@ -27,11 +23,11 @@ export default function ContactMeIsland() {
       }
     };
 
-    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("click", handleClickOutside);
     document.addEventListener("keydown", handleEscape);
 
     return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("click", handleClickOutside);
       document.removeEventListener("keydown", handleEscape);
     };
   }, [isModalOpen]);
@@ -39,20 +35,13 @@ export default function ContactMeIsland() {
   return (
     <div className="relative" ref={containerRef}>
       <button
-        onClick={() => {
-          setHasLoadedModal(true);
-          setIsModalOpen((open) => !open);
-        }}
+        onClick={() => setIsModalOpen((open) => !open)}
         className="bg-sticky text-ink font-bold py-2 px-6 rounded-full hover:scale-105 transition-transform"
       >
         Contact Me
       </button>
 
-      {hasLoadedModal && (
-        <Suspense fallback={null}>
-          <BusinessCardModal isOpen={isModalOpen} />
-        </Suspense>
-      )}
+      <BusinessCardModal isOpen={isModalOpen} />
     </div>
   );
 }
