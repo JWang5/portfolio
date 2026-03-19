@@ -4,7 +4,7 @@ import type { SetTransformFn, TargetType } from "../types/layout";
 import { getBounds } from "./useGetBounds";
 import useGetTargets from "./useGetTargets";
 
-const WIDTH_FIT_RATIO = 0.8;
+const WIDTH_FIT_RATIO = 0.85;
 
 export function useCameraView(type: TargetType, shiftX: number, shiftY = 0) {
   const targets = useGetTargets(type, shiftX);

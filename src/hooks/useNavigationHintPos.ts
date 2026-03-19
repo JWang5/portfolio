@@ -4,8 +4,8 @@ import { CENTER_POSITION, JOURNEY_SHIFT_X } from "../data/constants";
 export default function useNavigationHintPos() {
   // "my journey" hint arrow
   const journeyHint = useMemo(() => {
-    const journeyToX = CENTER_POSITION + 430;
-    const journeyToY = CENTER_POSITION + 230;
+    const journeyToX = CENTER_POSITION + 480;
+    const journeyToY = CENTER_POSITION + 300;
     return {
       startX: journeyToX,
       startY: journeyToY,

@@ -4,6 +4,15 @@
 @tailwind components;
 @tailwind utilities;
 
+.react-transform-wrapper {
+  cursor: grab;
+}
+
+body.is-panning,
+body.is-panning * {
+  cursor: grabbing !important;
+}
+
 @layer base {
   body {
     @apply bg-canvas text-ink font-sans;

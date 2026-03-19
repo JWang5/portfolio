@@ -3,8 +3,8 @@
     {
       "id": "welcome-note",
       "type": "sticky-note",
-      "offsetX": -128,
-      "offsetY": -128,
+      "offsetX": 0,
+      "offsetY": 0,
       "rotation": -2,
       "color": "sticky",
       "title": "Hi, I'm Jiayi.",
@@ -18,24 +18,62 @@
       "type": "polaroid",
       "title": "Portfolio v1",
       "image": "https://images.unsplash.com/photo-1549692520-acc6669e2f0c?q=80&w=400&h=400&auto=format&fit=crop",
-      "offsetX": 350,
-      "offsetY": -150,
-      "rotation": 3,
+      "offsetX": 500,
+      "offsetY": -80,
+      "rotation": 6,
       "date": "2022",
       "problem": "I needed a way to showcase my work, but didn't want a boring grid layout.",
       "solution": "Built a clean, responsive React SPA using standard patterns. While it lacked personality, it proved I could ship a solid frontend application.",
-      "stack": ["React 17", "CSS Modules", "Webpack", "Vercel"],
+      "stack": ["Typescript", "React 19", "astro", "vercel", "Tailwind CSS"],
       "liveDemoUrl": "https://example.com",
-      "githubUrl": "https://github.com/example/portfolio-v1"
+      "githubUrl": "https://github.com/JWang5/portfolio"
+    },
+    {
+      "id": "token-converter",
+      "type": "polaroid",
+      "title": "Token Tailwind Converter",
+      "coverImage": "images/token-converter.png",
+      "image": "images/token-converter.gif",
+      "backgroundColor": "#fff2dc",
+      "offsetX": 350,
+      "offsetY": -120,
+      "rotation": -5,
+      "date": "2026",
+      "problem": "Design tokens lived in a separate source of truth, and manually syncing them with Tailwind theme config was error-prone and slow.",
+      "solution": "Built a lightweight converter that imports design token JSON, maps colors/spacings to Tailwind theme, and exports a ready-to-use Tailwind config file with live preview.",
+      "stack": ["TypeScript", "React 19", "Tailwind CSS", "Vite"],
+      "githubUrl": "https://github.com/JWang5/token-tailwind-converter"
+    },
+    {
+      "id": "itinerary-check-in",
+      "type": "polaroid",
+      "title": "Itinerary Check-In APP",
+      "image": "images/itinerary.png",
+      "backgroundColor": "#E3F8C1",
+      "offsetX": 500,
+      "offsetY": -200,
+      "rotation": 3,
+      "date": "2025",
+      "problem": "Design tokens lived in a separate source of truth, and manually syncing them with Tailwind theme config was error-prone and slow.",
+      "solution": "Built a lightweight converter that imports design token JSON, maps colors/spacings to Tailwind theme, and exports a ready-to-use Tailwind config file with live preview.",
+      "stack": [
+        "React Native",
+        "TypeScript",
+        "EXPO",
+        "Zustand",
+        "supabase",
+        "cloudflare workers"
+      ],
+      "githubUrl": "https://github.com/JWang5/itinerary-check-in"
     },
     {
       "id": "saas-dash",
       "type": "polaroid",
       "title": "SaaS Dashboard",
       "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=400&h=400&auto=format&fit=crop",
-      "offsetX": 250,
-      "offsetY": -300,
-      "rotation": -4,
+      "offsetX": 380,
+      "offsetY": -250,
+      "rotation": -2,
       "date": "2023",
       "problem": "Handling thousands of data points rendering in real-time caused performance bottlenecks and jittery UI updates.",
       "solution": "Optimized the React component lifecycle and migrated the heavy metrics graphs to a canvas-based rendering approach, solving the FPS drops completely.",
@@ -62,8 +100,8 @@
     ],
     "total": "???",
     "footer": "Thank you for visiting!",
-    "offsetX": -670,
-    "offsetY": 120,
+    "offsetX": -500,
+    "offsetY": 180,
     "rotation": 1
   },
   "journey": [
@@ -120,13 +158,13 @@
   ],
   "skillCard": {
     "type": "skill-card",
-    "offsetX": -680,
-    "offsetY": -270,
+    "offsetX": -500,
+    "offsetY": -230,
     "rotation": -1
   },
   "pencil": {
     "type": "pencil",
-    "offsetX": -200,
+    "offsetX": -100,
     "offsetY": 200
   }
 }

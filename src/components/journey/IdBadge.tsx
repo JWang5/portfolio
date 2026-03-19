@@ -9,7 +9,7 @@ export default function IdBadge({ item }: { item: JourneyDataType }) {
       <div className="absolute top-2 left-1/2 -translate-x-1/2 w-10 h-2 bg-canvas rounded-full shadow-inner border border-gray-100"></div>
       <div className="w-20 h-20 bg-gray-100 rounded-md mb-3 border-2 border-gray-200 overflow-hidden shrink-0">
         <img
-          src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${item.id}`}
+          src={`https://api.dicebear.com/9.x/micah/svg?seed=${item.id}&mouth=smile&hair=pixie,full`}
           alt="avatar"
           className="w-full h-full object-cover"
         />

@@ -1,12 +1,14 @@
 export type PortfolioProject = {
   id: string;
   title: string;
+  coverImage?: string;
   image: string;
   videoUrl?: string;
   date: string;
   problem: string;
   solution: string;
   stack: string[];
+  backgroundColor?: string;
   liveDemoUrl?: string;
   githubUrl?: string;
   offsetX: number;

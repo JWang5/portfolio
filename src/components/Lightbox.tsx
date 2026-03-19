@@ -45,10 +45,10 @@ export default function Lightbox({ item, onClose }: LightboxProps) {
 
           <div className="flex-1 w-full bg-paper shadow-inner rounded p-8 flex flex-col md:flex-row gap-8 overflow-y-auto mix-blend-multiply border border-black/5">
             <div className="w-full md:w-1/2 flex flex-col pt-4">
-              <div className="relative w-full aspect-square shadow-md border-[6px] border-white overflow-hidden group">
+              <div className="relative w-full aspect-square shadow-md border-[6px] border-white overflow-hidden group" style={{ backgroundColor: project.backgroundColor ?? 'transparent' }}>
                 {project.videoUrl ? (
                   <video
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-contain"
                     controls
                     playsInline
                     poster={project.image}
@@ -60,7 +60,7 @@ export default function Lightbox({ item, onClose }: LightboxProps) {
                   <img
                     src={project.image}
                     alt={project.title}
-                    className="w-full h-full object-cover duration-500"
+                    className="w-full h-full object-contain duration-500"
                   />
                 )}
               </div>

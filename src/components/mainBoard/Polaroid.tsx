@@ -8,6 +8,7 @@ interface PolaroidProps {
   initialY: number;
   onClick: () => void;
   resetSignal?: number;
+  zIndex?: number;
   onDragStart?: () => void;
   onDragEnd?: () => void;
 }
@@ -15,14 +16,17 @@ interface PolaroidProps {
 interface PolaroidData {
   rotation: number;
   title: string;
+  coverImage?: string;
   image: string;
+  backgroundColor?: string;
 }
 
 export default function Polaroid({
-  data: { rotation, title, image },
+  data: { rotation, title, coverImage, image, backgroundColor },
   initialX,
   initialY,
   resetSignal = 0,
+  zIndex = 20,
   onClick,
   onDragStart,
   onDragEnd,
@@ -39,7 +43,7 @@ export default function Polaroid({
     <motion.div
       drag
       dragMomentum={false}
-      whileDrag={{ scale: 1.05, cursor: "grabbing", zIndex: 60, rotate: 0 }}
+      whileDrag={{ scale: 1.05, cursor: "grabbing", rotate: 0 }}
       whileHover={{ scale: 1.02 }}
       animate={{ rotate: rotation }}
       transition={
@@ -64,11 +68,12 @@ export default function Polaroid({
         onDragEnd?.();
       }}
       className={`group absolute w-72 h-80 bg-white shadow-float p-4 pb-16 flex flex-col items-center cursor-grab no-pan`}
-      style={{ x, y, zIndex: 20 }}
+      style={{ x, y, zIndex }}
     >
       <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-16 h-8 tape-strip z-20"></div>
       <div
-        className="w-full h-full bg-gray-200 overflow-hidden cursor-pointer"
+        className="w-full h-full overflow-hidden cursor-pointer"
+        style={{ backgroundColor: backgroundColor ?? "transparent" }}
         onPointerDown={() => {
           // If they hold down pointer for longer than a click, it triggers drag.
           // onClick is triggered on mouse up without movement.
@@ -80,11 +85,7 @@ export default function Polaroid({
           onClick();
         }}
       >
-        <img
-          src={image}
-          alt={title}
-          className="w-full h-full object-cover grayscale transition-[filter] duration-300 group-hover:grayscale-0"
-        />
+        <img src={coverImage ?? image} alt={title} className="w-full h-full object-contain" />
       </div>
       <div className="absolute bottom-4 text-center font-hand text-xl text-ink">
         {title}

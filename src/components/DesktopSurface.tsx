@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence } from "framer-motion";
 import { TransformComponent, TransformWrapper } from "react-zoom-pan-pinch";
 import DraggablePencil from "./mainBoard/DraggablePencil";
@@ -82,6 +82,10 @@ export default function DesktopSurface({
     JOURNEY_SHIFT_X,
   );
   const setTransformRef = useRef<SetTransformFn | null>(null);
+  const [projectZIndexes, setProjectZIndexes] = useState<
+    Record<string, number>
+  >({});
+  const zCounter = useRef(21);
   const { journeyHint } = useNavigationHintPos();
   const { backHint } = useNavigationHintPos();
 
@@ -110,6 +114,8 @@ export default function DesktopSurface({
         excluded: ["no-pan"],
       }}
       wheel={{ step: 0.1 }}
+      onPanningStart={() => document.body.classList.add("is-panning")}
+      onPanningStop={() => document.body.classList.remove("is-panning")}
     >
       {({ setTransform }) => {
         setTransformRef.current = setTransform;
@@ -129,6 +135,7 @@ export default function DesktopSurface({
                 position: "absolute",
                 top: 0,
                 left: 0,
+                cursor: "grab",
               }}
               contentStyle={{ width: CANVAS_SIZE, height: CANVAS_SIZE }}
             >
@@ -162,8 +169,12 @@ export default function DesktopSurface({
                 <AnimatePresence>
                   {!isAboutMinimized && (
                     <SkillsCard
-                      initialX={CENTER_POSITION + portfolioData.skillCard.offsetX}
-                      initialY={CENTER_POSITION + portfolioData.skillCard.offsetY}
+                      initialX={
+                        CENTER_POSITION + portfolioData.skillCard.offsetX
+                      }
+                      initialY={
+                        CENTER_POSITION + portfolioData.skillCard.offsetY
+                      }
                       rotation={portfolioData.skillCard.rotation}
                       onPinClick={onAboutMinimize}
                       isRestoring={!isAboutMinimized}
@@ -178,6 +189,19 @@ export default function DesktopSurface({
                     initialX={CENTER_POSITION + project.offsetX}
                     initialY={CENTER_POSITION + project.offsetY}
                     resetSignal={boardResetSignal}
+                    zIndex={projectZIndexes[project.id] ?? 20}
+                    onDragStart={() =>
+                      setProjectZIndexes((prev) => ({
+                        ...prev,
+                        [project.id]: zCounter.current++,
+                      }))
+                    }
+                    onDragEnd={() =>
+                      setProjectZIndexes((prev) => ({
+                        ...prev,
+                        [project.id]: zCounter.current++,
+                      }))
+                    }
                     onClick={() =>
                       onOpenItem({
                         type: "project",

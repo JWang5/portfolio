@@ -22,7 +22,7 @@ export default function DraggablePencil({
 
   return (
     <motion.div
-      className="no-pan absolute w-2 h-48 bg-yellow-400 rounded-sm shadow-md"
+      className="no-pan absolute w-2 h-36 bg-yellow-400 rounded-sm shadow-md"
       style={{ x, y }}
       drag
       dragMomentum={false}
