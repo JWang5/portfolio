@@ -1,0 +1,102 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import portfolioData from "../data/portfolio";
+
+const topSkills = portfolioData.receipt.items.slice(0, 6);
+const journey = portfolioData.journey;
+---
+
+<SiteLayout
+  title="About Me | Jiayi's Desk"
+  description="About Jiayi Wang, frontend developer focused on playful interfaces and thoughtful product work."
+  activePage="about"
+>
+  <main class="min-h-screen px-4 pb-16 pt-28 md:px-8">
+    <section class="mx-auto grid max-w-6xl gap-6 lg:grid-cols-[1.2fr_0.8fr]">
+      <div class="paper-noisy rounded-[2rem] border border-black/5 bg-paper/90 p-8 shadow-float md:p-12">
+        <p class="font-hand text-4xl text-blueInk">About me</p>
+        <h1 class="mt-2 max-w-3xl font-sans text-4xl font-bold text-ink md:text-5xl">
+          I build interfaces that feel useful, memorable, and a little alive.
+        </h1>
+        <p class="mt-6 max-w-3xl text-base leading-8 text-muted">
+          I’m Jiayi, a frontend developer who enjoys turning dense ideas into
+          clear experiences. I like the space where product thinking, motion,
+          design systems, and implementation quality all overlap.
+        </p>
+        <p class="mt-4 max-w-3xl text-base leading-8 text-muted">
+          This portfolio desk started from a simple idea: a personal site should
+          tell you something about how I think, not just list facts. So I try to
+          bring that same energy into client work too, with interfaces that stay
+          grounded in usability while still having character.
+        </p>
+
+        <div class="mt-10 grid gap-4 md:grid-cols-2">
+          <div class="rounded-[1.5rem] border border-cardBorder bg-card p-6">
+            <p class="font-typewriter text-xs uppercase tracking-[0.2em] text-muted">
+              What I focus on
+            </p>
+            <ul class="mt-4 space-y-3 text-sm leading-6 text-ink">
+              <li>Frontend architecture that stays maintainable as products grow.</li>
+              <li>Design implementation with strong attention to spacing, motion, and polish.</li>
+              <li>Bridging product, design, and engineering instead of treating them as separate lanes.</li>
+            </ul>
+          </div>
+          <div class="rounded-[1.5rem] border border-cardBorder bg-card p-6">
+            <p class="font-typewriter text-xs uppercase tracking-[0.2em] text-muted">
+              Favorite tools lately
+            </p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              {topSkills.map((skill) => (
+                <span class="rounded-full bg-canvas px-3 py-1 font-typewriter text-xs text-ink">
+                  {skill.name}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="space-y-6">
+        <div class="rounded-[2rem] border border-black/5 bg-white p-6 shadow-float">
+          <p class="font-typewriter text-xs uppercase tracking-[0.2em] text-muted">
+            Quick facts
+          </p>
+          <div class="mt-5 space-y-4 text-sm text-ink">
+            <div class="rounded-2xl bg-paper p-4">
+              <p class="font-sans text-base font-bold">Currently</p>
+              <p class="mt-2 leading-6 text-muted">
+                Software Developer at Stulz Digital Solutions GmbH.
+              </p>
+            </div>
+            <div class="rounded-2xl bg-paper p-4">
+              <p class="font-sans text-base font-bold">Enjoys</p>
+              <p class="mt-2 leading-6 text-muted">
+                UI systems, rich interactions, design tokens, and making complex
+                tools feel approachable.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-[2rem] border border-black/5 bg-white p-6 shadow-float">
+          <p class="font-typewriter text-xs uppercase tracking-[0.2em] text-muted">
+            Journey
+          </p>
+          <div class="mt-5 space-y-4">
+            {journey.map((item) => (
+              <div class="rounded-2xl border border-cardBorder bg-paper p-4">
+                <p class="font-sans text-base font-bold text-ink">{item.title}</p>
+                <p class="mt-1 text-sm text-muted">
+                  {item.institution ?? item.organization}
+                </p>
+                <p class="mt-2 font-typewriter text-xs uppercase tracking-[0.18em] text-blueInk">
+                  {item.year}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+</SiteLayout>

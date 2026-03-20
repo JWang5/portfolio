@@ -11,10 +11,12 @@ Astro-based portfolio with a static shell and React islands for interactive elem
 
 ## Project Structure
 
-- `src/pages/index.astro` - Static page shell
-- `src/islands/` - React islands hydrated on demand
-- `src/components/` - Shared React components
-- `src/index.css` - Tailwind directives and global base styles
+- `src/pages/` - Astro route entrypoints
+- `src/layouts/` - Astro page shell and shared metadata
+- `src/features/desk/` - Interactive desk experience, islands, hooks, and types
+- `src/features/site/` - Header and contact UI for the site shell
+- `src/data/portfolio.ts` - Typed portfolio content entry point
+- `src/styles/global.scss` - Tailwind directives and global base styles
 
 ## Notes
 

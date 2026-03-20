@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import BusinessCardModal from "../components/BusinessCardModal";
+import BusinessCardModal from "./BusinessCardModal";
 
 export default function ContactMeIsland() {
   const [isModalOpen, setIsModalOpen] = useState(false);

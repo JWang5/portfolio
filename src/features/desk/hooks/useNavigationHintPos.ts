@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { CENTER_POSITION, JOURNEY_SHIFT_X } from "../data/constants";
+import { CENTER_POSITION, JOURNEY_SHIFT_X } from "../constants";
 
 export default function useNavigationHintPos() {
   // "my journey" hint arrow

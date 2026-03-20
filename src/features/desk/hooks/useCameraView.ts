@@ -1,8 +1,8 @@
-import { useCallback, useMemo } from 'react';
-import { HEADER_HEIGHT } from '../data/constants';
-import type { SetTransformFn, TargetType } from '../types/layout';
-import { getBounds } from './useGetBounds';
-import useGetTargets from './useGetTargets';
+import { useCallback, useMemo } from "react";
+import { HEADER_HEIGHT } from "../constants";
+import type { SetTransformFn, TargetType } from "../types/layout";
+import { getBounds } from "./useGetBounds";
+import useGetTargets from "./useGetTargets";
 
 const getWidthFitRatio = (viewWidth: number) => {
   if (viewWidth >= 1800) return 0.72;
@@ -31,7 +31,7 @@ export function useCameraView(type: TargetType, shiftX: number, shiftY = 0) {
       const nextX = -(bounds.centerX * nextScale - viewWidth / 2);
       const nextY = -(bounds.centerY * nextScale - viewportCenterY - shiftY);
 
-      setTransform(nextX, nextY, nextScale, animationTime, 'easeOut');
+      setTransform(nextX, nextY, nextScale, animationTime, "easeOut");
     },
     [bounds.centerX, bounds.centerY, bounds.maxX, bounds.minX, shiftY],
   );

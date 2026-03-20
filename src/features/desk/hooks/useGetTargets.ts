@@ -1,13 +1,12 @@
 import { useMemo } from "react";
-import portfolioData from "../data/data.json";
-import { CENTER_POSITION, ITEM_SIZES } from "../data/constants";
+import portfolioData from "@/data/portfolio";
+import { CENTER_POSITION, ITEM_SIZES } from "../constants";
 import type { Target, TargetType } from "../types/layout";
 
 export default function useGetTargets(type: TargetType, shiftX = 0): Target[] {
   return useMemo(() => {
     // flatten data
-    const data = JSON.parse(JSON.stringify(portfolioData));
-    const { journey, ...mainData } = data;
+    const { journey, ...mainData } = portfolioData;
     const flatJourney = journey.flat(1);
     const flatMain = Object.values(mainData).flat(1);
     const items = type === "journey" ? flatJourney : flatMain;
@@ -15,7 +14,7 @@ export default function useGetTargets(type: TargetType, shiftX = 0): Target[] {
     return items.map((item: {
       offsetX: number;
       offsetY: number;
-      type: string;
+      type?: string;
     }) => {
       const size = ITEM_SIZES[item.type as keyof typeof ITEM_SIZES] ||
         { width: 0, height: 0 };

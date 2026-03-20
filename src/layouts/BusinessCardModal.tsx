@@ -1,4 +1,4 @@
-﻿import { IconBrandGithub, IconBrandLinkedin } from "@tabler/icons-react";
+import { IconBrandGithub, IconBrandLinkedin } from "@tabler/icons-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Mail } from "lucide-react";
 
@@ -39,7 +39,7 @@ export default function BusinessCardModal({ isOpen }: BusinessCardModalProps) {
             </div>
             <a
               href={EMAIL_MAILTO}
-              className="flex items-center text-ink gap-4 cursor-pointer text-sm items-center justify-center"
+              className="flex items-center text-ink gap-4 cursor-pointer text-sm justify-center"
             >
               <Mail size={16} />
               <span>{EMAIL}</span>

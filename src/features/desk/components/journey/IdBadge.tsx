@@ -1,6 +1,6 @@
-import type { JourneyDataType } from "../../types/JourneyDataType";
+import type { JourneyItem } from "../../types/journey";
 
-export default function IdBadge({ item }: { item: JourneyDataType }) {
+export default function IdBadge({ item }: { item: JourneyItem & { width: number; height: number } }) {
   return (
     <div
       className="bg-white rounded-lg shadow-md border border-gray-200 flex flex-col items-center pt-8 pb-3 relative"

@@ -1,0 +1,103 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import portfolioData from "../data/portfolio";
+
+const projects = portfolioData.projects;
+---
+
+<SiteLayout
+  title="Projects | Jiayi's Desk"
+  description="Selected frontend and product projects by Jiayi Wang."
+  activePage="projects"
+>
+  <main class="min-h-screen px-4 pb-16 pt-28 md:px-8">
+    <section class="mx-auto max-w-6xl">
+      <div class="paper-noisy rounded-[2rem] border border-black/5 bg-paper/90 p-8 shadow-float md:p-12">
+        <div class="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div class="max-w-2xl">
+            <p class="font-hand text-4xl text-blueInk">Selected work</p>
+            <h1 class="font-sans text-4xl font-bold text-ink md:text-5xl">
+              Projects with a product mindset and a frontend heart.
+            </h1>
+          </div>
+          <p class="max-w-xl font-typewriter text-sm leading-6 text-muted">
+            A few builds that show how I think through interface polish, systems,
+            and shipping something real instead of stopping at the mockup.
+          </p>
+        </div>
+
+        <div class="grid gap-6 lg:grid-cols-2">
+          {projects.map((project) => (
+            <article class="overflow-hidden rounded-[1.75rem] border border-cardBorder bg-card shadow-float">
+              <div
+                class="aspect-[16/10] w-full bg-cover bg-center"
+                style={`background-image: url('${project.coverImage ?? project.image}'); background-color: ${project.backgroundColor ?? "#FDFBF7"};`}
+              />
+              <div class="space-y-5 p-6">
+                <div class="flex items-start justify-between gap-4">
+                  <div>
+                    <p class="font-typewriter text-xs uppercase tracking-[0.25em] text-muted">
+                      {project.date}
+                    </p>
+                    <h2 class="mt-2 font-sans text-2xl font-bold text-ink">
+                      {project.title}
+                    </h2>
+                  </div>
+                  <span class="rounded-full bg-canvas px-3 py-1 font-typewriter text-xs text-ink">
+                    Case File
+                  </span>
+                </div>
+
+                <div class="grid gap-4 md:grid-cols-2">
+                  <div class="rounded-2xl bg-paper p-4">
+                    <p class="font-typewriter text-xs uppercase tracking-[0.18em] text-muted">
+                      Problem
+                    </p>
+                    <p class="mt-3 text-sm leading-6 text-ink">{project.problem}</p>
+                  </div>
+                  <div class="rounded-2xl bg-paper p-4">
+                    <p class="font-typewriter text-xs uppercase tracking-[0.18em] text-muted">
+                      Solution
+                    </p>
+                    <p class="mt-3 text-sm leading-6 text-ink">{project.solution}</p>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap gap-2">
+                  {project.stack.map((item) => (
+                    <span class="rounded-full border border-black/10 bg-white px-3 py-1 font-typewriter text-xs text-ink">
+                      {item}
+                    </span>
+                  ))}
+                </div>
+
+                <div class="flex flex-wrap gap-3 pt-1">
+                  {project.githubUrl && (
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      class="rounded-full border border-ink px-5 py-2 font-sans text-sm font-semibold text-ink transition-colors hover:bg-ink hover:text-card"
+                    >
+                      GitHub
+                    </a>
+                  )}
+                  {project.liveDemoUrl && (
+                    <a
+                      href={project.liveDemoUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      class="rounded-full border border-blueInk px-5 py-2 font-sans text-sm font-semibold text-blueInk transition-colors hover:bg-blueInk hover:text-white"
+                    >
+                      Live Demo
+                    </a>
+                  )}
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+</SiteLayout>

@@ -1,6 +1,6 @@
-import type { JourneyDataType } from "../../types/JourneyDataType";
+import type { JourneyItem } from "../../types/journey";
 
-export default function Diploma({ item }: { item: JourneyDataType }) {
+export default function Diploma({ item }: { item: JourneyItem & { width: number; height: number } }) {
   return (
     <div
       className="bg-[#FFF8DC] border-4 border-[#D2B48C] shadow-md p-4 flex flex-col items-center justify-center font-typewriter relative"

@@ -1,21 +1,21 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence } from "framer-motion";
 import { TransformComponent, TransformWrapper } from "react-zoom-pan-pinch";
-import DraggablePencil from "./mainBoard/DraggablePencil";
+import DraggablePencil from "./main-board/DraggablePencil";
 import EvidenceBoard from "./journey/EvidenceBoard";
 import NavigationHints from "./NavigationHints";
-import Polaroid from "./mainBoard/Polaroid";
-import Receipt from "./mainBoard/Receipt";
-import SkillsCard from "./mainBoard/SkillsCard";
-import StickyNote from "./mainBoard/StickyNote";
-import portfolioData from "../data/data.json";
+import Polaroid from "./main-board/Polaroid";
+import Receipt from "./main-board/Receipt";
+import SkillsCard from "./main-board/SkillsCard";
+import StickyNote from "./main-board/StickyNote";
+import portfolioData from "@/data/portfolio";
 import type { ActiveItem } from "../types/portfolio";
 import {
   CANVAS_SIZE,
   CENTER_POSITION,
   HEADER_HEIGHT,
   JOURNEY_SHIFT_X,
-} from "../data/constants";
+} from "../constants";
 import useNavigationHintPos from "../hooks/useNavigationHintPos";
 import { useCameraView } from "../hooks/useCameraView";
 import type { SetTransformFn, TargetType } from "../types/layout";
@@ -86,8 +86,7 @@ export default function DesktopSurface({
     Record<string, number>
   >({});
   const zCounter = useRef(21);
-  const { journeyHint } = useNavigationHintPos();
-  const { backHint } = useNavigationHintPos();
+  const { journeyHint, backHint } = useNavigationHintPos();
 
   useEffect(() => {
     if (cameraResetSignal === 0) return;

@@ -6,9 +6,9 @@ import {
   type PanInfo,
 } from "framer-motion";
 import { useEffect, useMemo, useRef, useState } from "react";
-import portfolioData from "../../data/data.json";
+import portfolioData from "@/data/portfolio";
 import useJourneyItemLayout from "../../hooks/useJourneyItemLayout";
-import type { JourneyDataType } from "../../types/JourneyDataType";
+import type { JourneyItem } from "../../types/journey";
 import Diploma from "./Diploma";
 import IdBadge from "./IdBadge";
 import OfferLetter from "./OfferLetter";
@@ -24,7 +24,9 @@ type PositionValues = {
   y: MotionValue<number>;
 };
 
-type JourneyRenderable = JourneyDataType & {
+type JourneyRenderable = JourneyItem & {
+  width: number;
+  height: number;
   initialX: number;
   initialY: number;
 };
@@ -47,7 +49,7 @@ function JourneyItem({
   onDrag,
   onDragEnd,
 }: {
-  item: JourneyDataType;
+  item: JourneyRenderable;
   x: MotionValue<number>;
   y: MotionValue<number>;
   index: number;

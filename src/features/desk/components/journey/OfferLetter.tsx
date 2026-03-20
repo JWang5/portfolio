@@ -1,6 +1,6 @@
-import type { JourneyDataType } from "../../types/JourneyDataType";
+import type { JourneyItem } from "../../types/journey";
 
-export default function OfferLetter({ item }: { item: JourneyDataType }) {
+export default function OfferLetter({ item }: { item: JourneyItem & { width: number; height: number } }) {
   return (
     <div
       className="bg-paper shadow-md p-6 font-typewriter text-xs text-gray-800 flex flex-col paper-noisy relative overflow-hidden"
