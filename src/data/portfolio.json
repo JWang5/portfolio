@@ -8,7 +8,7 @@
       "rotation": -2,
       "color": "sticky",
       "title": "Hi, I'm Jiayi.",
-      "subtitle": "Start dragging!",
+      "subtitle": "Feel free to explore!",
       "icon": "👆"
     }
   ],
@@ -164,7 +164,7 @@
   },
   "pencil": {
     "type": "pencil",
-    "offsetX": -100,
-    "offsetY": 200
+    "offsetX": -60,
+    "offsetY": 150
   }
 }

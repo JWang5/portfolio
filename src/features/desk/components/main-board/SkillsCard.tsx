@@ -37,20 +37,27 @@ export default function SkillsCard({
       }}
       transition={{ type: "spring", damping: 20, stiffness: 100 }}
       onPointerDown={(e) => e.stopPropagation()}
-      className={`absolute font-typewriter w-80 bg-white shadow-float p-8 border border-gray-200 paper-noisy no-pan cursor-default`}
+      className="absolute font-typewriter w-80 bg-white shadow-float p-8 border border-gray-200 paper-noisy no-pan cursor-not-allowed"
       style={{ zIndex: 30 }}
     >
-      {/* The Pin */}
-      <button
-        onClick={(e) => {
-          e.stopPropagation();
-          onPinClick?.();
-        }}
-        className="absolute -top-6 left-1/2 -translate-x-1/2 w-12 h-12 z-50 cursor-pointer hover:scale-115 transition-transform active:scale-100 text-4xl"
-        title="Unpin Card"
-      >
-        📍
-      </button>
+      <div className="absolute -top-6 left-1/2 z-50 -translate-x-1/2 group">
+        <button
+          onClick={(e) => {
+            e.stopPropagation();
+            onPinClick?.();
+          }}
+          className="relative h-12 w-12 cursor-pointer text-4xl transition-transform hover:scale-115 active:scale-100"
+          aria-label="Unpin Card"
+        >
+          <span aria-hidden="true">📍</span>
+        </button>
+        <div className="pointer-events-none absolute left-1/2 top-[60%] hidden -translate-x-1/2 overflow-hidden rounded-xl border border-gray-200 bg-white/70 px-3 py-1.5 text-center shadow-[0_10px_24px_rgba(15,23,42,0.14)] backdrop-blur-md md:block md:opacity-0 md:transition-opacity md:duration-150 md:group-hover:opacity-100">
+          <div className="relative whitespace-nowrap text-sm text-muted">
+            Unpin Card
+          </div>
+        </div>
+      </div>
+
       <div className="flex justify-between items-start mb-6">
         <span className="text-muted text-xs uppercase tracking-widest">
           Index No. 029

@@ -1,7 +1,19 @@
-import { useEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type PointerEvent as ReactPointerEvent,
+} from "react";
 import { AnimatePresence } from "framer-motion";
 import { TransformComponent, TransformWrapper } from "react-zoom-pan-pinch";
+import CleanDrawingButton from "./CleanDrawingButton";
 import DraggablePencil from "./main-board/DraggablePencil";
+import PencilDrawingLayer, {
+  type CanvasPoint,
+  type PencilDrawingLayerHandle,
+} from "./main-board/PencilDrawingLayer";
 import EvidenceBoard from "./journey/EvidenceBoard";
 import NavigationHints from "./NavigationHints";
 import Polaroid from "./main-board/Polaroid";
@@ -19,6 +31,12 @@ import {
 import useNavigationHintPos from "../hooks/useNavigationHintPos";
 import { useCameraView } from "../hooks/useCameraView";
 import type { SetTransformFn, TargetType } from "../types/layout";
+
+const PENCIL_CURSOR = `url("data:image/svg+xml,${encodeURIComponent(
+  "<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><text x='4' y='25' font-size='24'>✏️</text></svg>",
+)}") 7 25, auto`;
+const PENCIL_DROP_OFFSET_X = 4;
+const PENCIL_DROP_OFFSET_Y = 80;
 
 interface DesktopSurfaceProps {
   onOpenItem: (item: ActiveItem) => void;
@@ -82,11 +100,40 @@ export default function DesktopSurface({
     JOURNEY_SHIFT_X,
   );
   const setTransformRef = useRef<SetTransformFn | null>(null);
+  const drawingLayerRef = useRef<PencilDrawingLayerHandle | null>(null);
+  const wrapperElementRef = useRef<HTMLDivElement | null>(null);
+  const transformStateRef = useRef({
+    scale: 1,
+    positionX: 0,
+    positionY: 0,
+  });
+  const isSketchingRef = useRef(false);
+  const defaultPencilPosition = useMemo(
+    () => ({
+      x: CENTER_POSITION + portfolioData.pencil.offsetX,
+      y: CENTER_POSITION + portfolioData.pencil.offsetY,
+    }),
+    [],
+  );
+  const [drawingModeResetSignal, setDrawingModeResetSignal] = useState<
+    number | null
+  >(null);
+  const [hasDrawings, setHasDrawings] = useState(false);
+  const [pencilDropPosition, setPencilDropPosition] = useState<{
+    x: number;
+    y: number;
+    resetSignal: number;
+  } | null>(null);
   const [projectZIndexes, setProjectZIndexes] = useState<
     Record<string, number>
   >({});
   const zCounter = useRef(21);
   const { journeyHint, backHint } = useNavigationHintPos();
+  const isDrawingMode = drawingModeResetSignal === boardResetSignal;
+  const pencilPosition =
+    pencilDropPosition?.resetSignal === boardResetSignal
+      ? pencilDropPosition
+      : defaultPencilPosition;
 
   useEffect(() => {
     if (cameraResetSignal === 0) return;
@@ -97,6 +144,134 @@ export default function DesktopSurface({
     focusMain(setTransform);
   }, [cameraResetSignal, focusMain]);
 
+  useEffect(() => {
+    if (boardResetSignal === 0) return;
+    isSketchingRef.current = false;
+    drawingLayerRef.current?.reset();
+  }, [boardResetSignal]);
+
+  const toCanvasPoint = useCallback((screenPoint: {
+    x: number;
+    y: number;
+  }): CanvasPoint | null => {
+    const wrapperElement = wrapperElementRef.current;
+    if (!wrapperElement) return null;
+
+    const wrapperBounds = wrapperElement.getBoundingClientRect();
+    const { scale, positionX, positionY } = transformStateRef.current;
+
+    if (scale === 0) return null;
+
+    return {
+      x: (screenPoint.x - wrapperBounds.left - positionX) / scale,
+      y: (screenPoint.y - wrapperBounds.top - positionY) / scale,
+    };
+  }, []);
+
+  const handlePencilDraw = useCallback((screenPoint: {
+    x: number;
+    y: number;
+  }) => {
+    const canvasPoint = toCanvasPoint(screenPoint);
+    if (!canvasPoint) return;
+
+    drawingLayerRef.current?.extendStroke(canvasPoint);
+  }, [toCanvasPoint]);
+
+  const handlePencilDrawEnd = useCallback(() => {
+    drawingLayerRef.current?.endStroke();
+  }, []);
+
+  const stopSketching = useCallback(() => {
+    if (!isSketchingRef.current) return;
+    isSketchingRef.current = false;
+    handlePencilDrawEnd();
+  }, [handlePencilDrawEnd]);
+
+  const deactivateDrawingMode = useCallback(() => {
+    stopSketching();
+    setDrawingModeResetSignal(null);
+  }, [stopSketching]);
+
+  const dropPencilAtScreenPoint = useCallback((screenPoint: {
+    x: number;
+    y: number;
+  }) => {
+    const canvasPoint = toCanvasPoint(screenPoint);
+    if (!canvasPoint) return;
+
+    setPencilDropPosition({
+      x: canvasPoint.x - PENCIL_DROP_OFFSET_X,
+      y: canvasPoint.y - PENCIL_DROP_OFFSET_Y,
+      resetSignal: boardResetSignal,
+    });
+  }, [boardResetSignal, toCanvasPoint]);
+
+  const handleCanvasPointerDown = useCallback(
+    (event: ReactPointerEvent<HTMLDivElement>) => {
+      if (event.button !== 0) return;
+
+      event.preventDefault();
+      event.stopPropagation();
+
+      const canvasPoint = toCanvasPoint({
+        x: event.clientX,
+        y: event.clientY,
+      });
+      if (!canvasPoint) return;
+
+      isSketchingRef.current = true;
+      event.currentTarget.setPointerCapture(event.pointerId);
+      drawingLayerRef.current?.beginStroke(canvasPoint);
+    },
+    [toCanvasPoint],
+  );
+
+  const handleCanvasPointerMove = useCallback(
+    (event: ReactPointerEvent<HTMLDivElement>) => {
+      if (!isSketchingRef.current) return;
+
+      event.preventDefault();
+      event.stopPropagation();
+
+      handlePencilDraw({
+        x: event.clientX,
+        y: event.clientY,
+      });
+    },
+    [handlePencilDraw],
+  );
+
+  const handleCanvasPointerUp = useCallback(
+    (event: ReactPointerEvent<HTMLDivElement>) => {
+      if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+        event.currentTarget.releasePointerCapture(event.pointerId);
+      }
+
+      stopSketching();
+    },
+    [stopSketching],
+  );
+
+  const handleCanvasContextMenu = useCallback(
+    (event: ReactPointerEvent<HTMLDivElement>) => {
+      event.preventDefault();
+      event.stopPropagation();
+      dropPencilAtScreenPoint({
+        x: event.clientX,
+        y: event.clientY,
+      });
+      deactivateDrawingMode();
+    },
+    [deactivateDrawingMode, dropPencilAtScreenPoint],
+  );
+
+  const handleClearDrawings = useCallback(() => {
+    isSketchingRef.current = false;
+    drawingLayerRef.current?.reset();
+    setHasDrawings(false);
+  }, []);
+
   return (
     <TransformWrapper
       initialScale={1}
@@ -105,10 +280,17 @@ export default function DesktopSurface({
       centerOnInit={false}
       onInit={(utils) => {
         setTransformRef.current = utils.setTransform;
+        wrapperElementRef.current = utils.instance.wrapperComponent;
+        transformStateRef.current = utils.state;
         focusMain(utils.setTransform, 0);
+      }}
+      onTransformed={(utils, state) => {
+        wrapperElementRef.current = utils.instance.wrapperComponent;
+        transformStateRef.current = state;
       }}
       limitToBounds={false}
       panning={{
+        disabled: isDrawingMode,
         velocityDisabled: true,
         excluded: ["no-pan"],
       }}
@@ -159,6 +341,24 @@ export default function DesktopSurface({
                     focusJourney(setTransform);
                   }}
                 />
+
+                <PencilDrawingLayer
+                  ref={drawingLayerRef}
+                  onHasStrokesChange={setHasDrawings}
+                />
+                {isDrawingMode && (
+                  <div
+                    className="absolute inset-0 z-[1500]"
+                    style={{ cursor: PENCIL_CURSOR }}
+                    onPointerDown={handleCanvasPointerDown}
+                    onPointerMove={handleCanvasPointerMove}
+                    onPointerUp={handleCanvasPointerUp}
+                    onPointerCancel={handleCanvasPointerUp}
+                    onPointerLeave={handleCanvasPointerUp}
+                    onContextMenu={handleCanvasContextMenu}
+                  >
+                  </div>
+                )}
 
                 {portfolioData.stickyNotes.map((note) => (
                   <StickyNote
@@ -223,11 +423,14 @@ export default function DesktopSurface({
                   resetSignal={boardResetSignal}
                 />
 
-                <DraggablePencil
-                  initialX={CENTER_POSITION + portfolioData.pencil.offsetX}
-                  initialY={CENTER_POSITION + portfolioData.pencil.offsetY}
-                  resetSignal={boardResetSignal}
-                />
+                {!isDrawingMode && (
+                  <DraggablePencil
+                    initialX={pencilPosition.x}
+                    initialY={pencilPosition.y}
+                    resetSignal={boardResetSignal}
+                    onActivate={() => setDrawingModeResetSignal(boardResetSignal)}
+                  />
+                )}
 
                 <EvidenceBoard
                   centerPos={CENTER_POSITION}
@@ -249,6 +452,11 @@ export default function DesktopSurface({
                 />
               </div>
             </TransformComponent>
+            <AnimatePresence>
+              {hasDrawings && (
+                <CleanDrawingButton onClick={handleClearDrawings} />
+              )}
+            </AnimatePresence>
           </>
         );
       }}
