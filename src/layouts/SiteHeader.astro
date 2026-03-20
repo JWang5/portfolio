@@ -11,7 +11,6 @@ interface Props {
 const { activePage, fixed = false } = Astro.props;
 
 const navItems: Array<{ id: ActivePage; label: string; href: string }> = [
-  { id: "desk", label: "Desk", href: "/desk" },
   { id: "projects", label: "Projects", href: "/projects" },
   { id: "about", label: "About Me", href: "/about" },
 ];
@@ -23,7 +22,7 @@ const navItems: Array<{ id: ActivePage; label: string; href: string }> = [
     fixed ? "fixed" : "sticky",
   ]}
 >
-  <a href="/desk" class="flex items-center gap-3">
+  <a href="/desk" data-astro-reload class="flex items-center gap-3">
     <div class="flex h-8 w-8 items-center justify-center rounded-full bg-sticky font-bold font-sans text-ink">
       JW
     </div>
@@ -31,7 +30,7 @@ const navItems: Array<{ id: ActivePage; label: string; href: string }> = [
   </a>
 
   <nav
-    class="hidden items-center gap-2 rounded-full border border-black/5 bg-white/70 p-1 font-sans text-sm md:flex"
+    class="hidden items-center gap-2 rounded-full p-1 font-sans text-sm md:flex"
     aria-label="Primary"
   >
     {navItems.map((item) => (

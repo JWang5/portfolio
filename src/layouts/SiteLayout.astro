@@ -8,6 +8,7 @@ import caveat700 from "@fontsource/caveat/files/caveat-latin-700-normal.woff2?ur
 import blackOpsOne400 from "@fontsource/black-ops-one/files/black-ops-one-latin-400-normal.woff2?url";
 import SiteHeader from "./SiteHeader.astro";
 import SpeedInsights from "@vercel/speed-insights/astro";
+import { ClientRouter } from "astro:transitions";
 
 type ActivePage = "desk" | "projects" | "about";
 
@@ -40,10 +41,11 @@ const {
     <link rel="preload" href={courierPrime700} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={caveat700} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={blackOpsOne400} as="font" type="font/woff2" crossorigin />
+    <ClientRouter />
   </head>
   <body>
     <div id="site-shell">
-      {showHeader && <SiteHeader activePage={activePage} fixed={fixedHeader} />}
+      {showHeader && <SiteHeader activePage={activePage} fixed={fixedHeader} transition:persist/>}
       <slot />
       <SpeedInsights />
     </div>

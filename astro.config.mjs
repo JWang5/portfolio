@@ -4,6 +4,9 @@ import tailwind from "@astrojs/tailwind";
 
 export default defineConfig({
   integrations: [react(), tailwind()],
+  prefetch: {
+    prefetchAll: true,
+  },
   devToolbar: {
     enabled: false,
   },

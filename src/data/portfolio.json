@@ -4,7 +4,7 @@
       "id": "welcome-note",
       "type": "sticky-note",
       "offsetX": 0,
-      "offsetY": 0,
+      "offsetY": -128,
       "rotation": -2,
       "color": "sticky",
       "title": "Hi, I'm Jiayi.",
