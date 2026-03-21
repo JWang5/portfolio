@@ -72,7 +72,7 @@ export default function Polaroid({
     >
       <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-16 h-8 tape-strip z-20"></div>
       <div
-        className="w-full h-full overflow-hidden cursor-pointer"
+        className="w-full h-full overflow-hidden cursor-pointer flex items-center justify-center"
         style={{ backgroundColor: backgroundColor ?? "transparent" }}
         onPointerDown={() => {
           // If they hold down pointer for longer than a click, it triggers drag.
@@ -85,7 +85,11 @@ export default function Polaroid({
           onClick();
         }}
       >
-        <img src={coverImage ?? image} alt={title} className="w-full h-full object-contain" />
+        <img
+          src={coverImage ?? image}
+          alt={title}
+          className="w-full object-contain"
+        />
       </div>
       <div className="absolute bottom-4 text-center font-hand text-xl text-ink">
         {title}
