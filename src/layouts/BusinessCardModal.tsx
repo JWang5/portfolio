@@ -34,7 +34,7 @@ export default function BusinessCardModal({ isOpen }: BusinessCardModalProps) {
                 Jiayi Wang
               </h2>
               <p className="text-xs text-muted uppercase tracking-[0.2em]">
-                Frontend Developer
+                Software Developer
               </p>
             </div>
             <a

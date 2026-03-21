@@ -69,7 +69,7 @@ export default function SkillsCard({
       <ul className="space-y-3 text-sm mb-4">
         <li className="flex gap-2">
           <span>&gt;</span>
-          <span>Frontend Developer based in Hamburg.</span>
+          <span>Software developer based in Hamburg, Germany.</span>
         </li>
         <li className="flex gap-2">
           <span>&gt;</span>
@@ -78,6 +78,10 @@ export default function SkillsCard({
         <li className="flex gap-2">
           <span>&gt;</span>
           <span>Problem-solver focused on smart, efficient solutions</span>
+        </li>
+        <li className="flex gap-2">
+          <span>&gt;</span>
+          <span>Team-oriented, collaborative mindset.</span>
         </li>
       </ul>
       <div className="text-sm">
