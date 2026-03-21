@@ -28,6 +28,7 @@ import {
   HEADER_HEIGHT,
   JOURNEY_SHIFT_X,
 } from "../constants";
+import useIsMobile from "../hooks/useIsMobile";
 import useNavigationHintPos from "../hooks/useNavigationHintPos";
 import { useCameraView } from "../hooks/useCameraView";
 import type { SetTransformFn, TargetType } from "../types/layout";
@@ -129,7 +130,8 @@ export default function DesktopSurface({
   >({});
   const zCounter = useRef(21);
   const { journeyHint, backHint } = useNavigationHintPos();
-  const isDrawingMode = drawingModeResetSignal === boardResetSignal;
+  const isMobile = useIsMobile();
+  const isDrawingMode = !isMobile && drawingModeResetSignal === boardResetSignal;
   const pencilPosition =
     pencilDropPosition?.resetSignal === boardResetSignal
       ? pencilDropPosition
@@ -423,7 +425,7 @@ export default function DesktopSurface({
                   resetSignal={boardResetSignal}
                 />
 
-                {!isDrawingMode && (
+                {!isMobile && !isDrawingMode && (
                   <DraggablePencil
                     initialX={pencilPosition.x}
                     initialY={pencilPosition.y}
@@ -453,7 +455,7 @@ export default function DesktopSurface({
               </div>
             </TransformComponent>
             <AnimatePresence>
-              {hasDrawings && (
+              {!isMobile && hasDrawings && (
                 <CleanDrawingButton onClick={handleClearDrawings} />
               )}
             </AnimatePresence>
