@@ -1,12 +1,15 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
+import DeskExperience from "../features/desk/components/DeskExperience.astro";
 import DeskEntryLoader from "../features/desk/islands/DeskEntryLoader";
 ---
 
 <SiteLayout
   title="Jiayi's Desk"
   description="An interactive desk-style portfolio built with Astro and React."
-  showHeader={false}
+  activePage="desk"
+  fixedHeader={true}
 >
+  <DeskExperience />
   <DeskEntryLoader client:only="react" />
 </SiteLayout>

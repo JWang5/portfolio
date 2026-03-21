@@ -26,6 +26,8 @@ export default function DeskSurfaceIsland() {
 
     window.addEventListener("desk:reset", handleBoardReset);
     window.addEventListener("desk:reset-camera", handleCameraReset);
+    document.documentElement.dataset.deskReady = "true";
+    window.dispatchEvent(new Event("desk:ready"));
 
     return () => {
       window.removeEventListener("desk:reset", handleBoardReset);
