@@ -45,7 +45,7 @@ const {
   </head>
   <body>
     <div id="site-shell">
-      {showHeader && <SiteHeader activePage={activePage} fixed={fixedHeader} transition:persist/>}
+      {showHeader && <SiteHeader activePage={activePage} fixed={fixedHeader} transition:animate="none" />}
       <slot />
       <SpeedInsights />
     </div>
