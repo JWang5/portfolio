@@ -1,0 +1,219 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import portfolioData from "../data/portfolio";
+import { BriefcaseBusiness, GraduationCap } from "lucide-react";
+
+const getJourneySortValue = (year: string) => {
+  if (/present/i.test(year)) return Number.MAX_SAFE_INTEGER;
+
+  const years = year.match(/\d{4}/g)?.map(Number) ?? [];
+  return years.at(-1) ?? 0;
+};
+
+const journey = [...portfolioData.journey].sort(
+  (left, right) =>
+    getJourneySortValue(right.year) - getJourneySortValue(left.year),
+);
+const skills = portfolioData.receipt.items;
+const avatarUrl =
+  "https://api.dicebear.com/9.x/micah/svg?seed=career-1&mouth=smile&glasses&hair=pixie,full";
+---
+
+<SiteLayout
+  title="About Me | Jiayi's Desk"
+  description="About Jiayi Wang, frontend developer focused on playful interfaces and thoughtful product work."
+  activePage="about"
+>
+  <main class="page-scroll mx-auto max-w-4xl px-5 pb-24 pt-8 md:px-8 md:pt-12">
+    <!-- Intro Section -->
+    <section class="mb-14 md:mb-20">
+      <div class="relative rounded-2xl border border-cardBorder bg-paper paper-noisy p-6 shadow-float/40 md:p-10">
+        <div class="tape-strip top-[-6px] left-12 h-3 w-24 rotate-1" />
+        <div class="tape-strip top-[-6px] right-10 h-3 w-16 -rotate-2 hidden sm:block" />
+
+        <div class="flex flex-col gap-6 md:flex-row md:items-start md:gap-10">
+          <!-- Avatar -->
+          <div class="flex-shrink-0 h-24 w-24 overflow-hidden rounded-full border border-cardBorder bg-sticky shadow-tape md:h-28 md:w-28">
+            <img
+              src={avatarUrl}
+              alt="Portrait avatar of Jiayi Wang"
+              class="h-full w-full object-cover"
+              width="112"
+              height="112"
+            />
+          </div>
+
+          <div>
+            <h1 class="font-sans text-4xl font-bold tracking-tight text-ink md:text-4xl">
+              Hi, I'm Jiayi.
+            </h1>
+            <p class="mt-3 font-sans text-base leading-relaxed text-ink max-w-xl">
+              I'm a software developer based in Germany with a background in
+              Software Engineering and UX-focused Media Informatics. I like
+              building things that feel good to use — clean interfaces, smooth, intuitive interactions, and the kind
+              of details that make you go <span class="font-hand text-lg">"oh, nice."</span>
+            </p>
+            <p class="mt-3 font-sans text-base leading-relaxed text-ink max-w-xl">
+              Currently at Stulz Digital Solutions, working on software that bridges
+              hardware and digital experiences. Outside of work, I'm usually trying new things, or figuring out
+              how to make something 2% more delightful.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Two-column layout: Skills + Quick Facts -->
+    <section class="mb-14 grid gap-8 md:grid-cols-2 md:mb-20">
+      <!-- Skills Receipt -->
+      <div class="relative rounded-2xl border border-cardBorder bg-paper paper-noisy p-6 shadow-float/30">
+        <div class="tape-strip top-[-6px] left-6 h-3 w-16 rotate-2" />
+        <h2 class="font-typewriter text-sm font-bold uppercase tracking-widest text-ink/40 mb-5">
+          Main Toolbox
+        </h2>
+        <div class="grid grid-cols-2 gap-x-4">
+          {skills.map((skill) => (
+            <div class:list={[
+              "flex items-center justify-between border-b border-dashed border-ink/10 py-2 font-typewriter text-sm",
+            ]}>
+              <span>{skill.name}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- What drives me -->
+      <div class="relative rounded-2xl border border-cardBorder bg-paper paper-noisy p-6 shadow-float/30">
+        <div class="tape-strip top-[-6px] right-6 h-3 w-20 -rotate-1" />
+        <h2 class="font-typewriter text-sm font-bold uppercase tracking-widest text-ink/40 mb-5">
+          What I Focus On
+        </h2>
+        <ul class="space-y-4">
+          <li class="flex gap-3">
+            <span class="mt-0.5 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-sticky text-xs">
+              1
+            </span>
+            <div>
+              <p class="font-sans text-base font-semibold text-ink">Interfaces that feel alive</p>
+              <p class="mt-0.5 font-sans text-sm text-muted leading-relaxed">
+                User-friendly, intuitive interfaces that still feel fresh, thoughtful, and never stale.
+              </p>
+            </div>
+          </li>
+          <li class="flex gap-3">
+            <span class="mt-0.5 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-sticky text-xs">
+              2
+            </span>
+            <div>
+              <p class="font-sans text-base font-semibold text-ink">Product-minded engineering</p>
+              <p class="mt-0.5 font-sans text-sm text-muted leading-relaxed">
+                Understanding the "why" before writing code, and turning complexity into a clear path.
+              </p>
+            </div>
+          </li>
+          <li class="flex gap-3">
+            <span class="mt-0.5 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-sticky text-xs">
+              3
+            </span>
+            <div>
+              <p class="font-sans text-base font-semibold text-ink">Clean, maintainable code</p>
+              <p class="mt-0.5 font-sans text-sm text-muted leading-relaxed">
+                Well-structured, and easy for the next person to read.
+              </p>
+            </div>
+          </li>
+          <li class="flex gap-3">
+            <span class="mt-0.5 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-sticky text-xs">
+              4
+            </span>
+            <div>
+              <p class="font-sans text-base font-semibold text-ink">Always learning</p>
+              <p class="mt-0.5 font-sans text-sm text-muted leading-relaxed">
+                I'm curious about new things and love getting hands-on to try them out for myself.
+              </p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Journey Timeline -->
+    <section>
+      <h2 class="mb-8 font-sans text-3xl font-bold tracking-tight text-ink">
+        The Journey
+      </h2>
+
+      <div class="relative">
+        <!-- Timeline line -->
+        <div class="absolute left-4 top-0 bottom-0 w-px bg-ink/10 md:left-1/2 md:-translate-x-px" />
+
+        <div class="space-y-8 md:space-y-10">
+          {journey.map((item, i) => (
+            <div class:list={[
+              "relative flex gap-6 md:gap-0",
+              i % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse",
+            ]}>
+              <!-- Dot -->
+              <div class:list={[
+                "absolute left-2.5 top-6 z-10 h-3 w-3 rounded-full border-2 md:left-1/2 md:-translate-x-1.5",
+                item.type === "offer-letter"
+                  ? "border-sticky bg-sticky ring-2 ring-sticky/30"
+                  : "border-ink/20 bg-blueInk/60",
+              ]} />
+
+              <!-- Spacer for desktop alternating layout -->
+              <div class="hidden md:block md:w-1/2" />
+
+              <!-- Card -->
+              <div class:list={[
+                "ml-8 flex-1 rounded-xl border border-cardBorder bg-paper paper-noisy p-5 shadow-tape md:ml-0 md:max-w-sm",
+                i % 2 === 0 ? "md:ml-8" : "md:mr-8",
+                item.type === "offer-letter" && "ring-1 ring-sticky/30",
+              ]}>
+                <div class="flex items-center gap-2 mb-2">
+                  {item.type === "diploma" ? (
+                    <GraduationCap className="h-4 w-4 text-ink/40" strokeWidth={2} />
+                  ) : (
+                    <BriefcaseBusiness className="h-4 w-4 text-ink/40" strokeWidth={2} />
+                  )}
+                  <span class="font-typewriter text-xs uppercase tracking-widest text-muted">{item.year}</span>
+                  {item.type === "offer-letter" && (
+                    <span class="ml-auto rounded-full bg-sticky/40 px-2 py-0.5 font-sans text-xs font-semibold text-ink/70">
+                      Current
+                    </span>
+                  )}
+                </div>
+                <h3 class="font-sans text-base font-bold text-ink">{item.title}</h3>
+                <p class="mt-0.5 font-sans text-xs text-muted">
+                  {"institution" in item ? item.institution : item.organization}
+                </p>
+                {"work" in item && item.work && item.work.length > 0 && (
+                  <ul class="mt-3 space-y-2">
+                    {item.work.map((entry) => (
+                      <li class="flex gap-2 font-sans text-sm leading-relaxed text-ink/80">
+                        <span class="mt-[0.35rem] h-1.5 w-1.5 flex-shrink-0 rounded-full bg-blueInk/55" />
+                        <span>{entry}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer note -->
+    <div class="mt-16 text-center">
+      <p class="font-hand text-xl text-ink/40 rotate-[-1deg]">
+        Thanks for scrolling this far!
+      </p>
+    </div>
+  </main>
+</SiteLayout>
+
+<style is:global>
+  .page-scroll { overflow: visible; }
+  body:has(.page-scroll) { overflow-y: auto; overflow-x: hidden; }
+</style>

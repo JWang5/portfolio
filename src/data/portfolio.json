@@ -1,0 +1,169 @@
+{
+  "stickyNotes": [
+    {
+      "id": "welcome-note",
+      "type": "sticky-note",
+      "offsetX": 0,
+      "offsetY": -128,
+      "rotation": -2,
+      "color": "sticky",
+      "title": "Hi, I'm Jiayi.",
+      "subtitle": "Feel free to explore!",
+      "icon": "👆"
+    }
+  ],
+  "projects": [
+    {
+      "id": "portfolio-v1",
+      "type": "polaroid",
+      "title": "Portfolio",
+      "image": "images/portfolio.png",
+      "backgroundColor": "#ffffff",
+      "offsetX": 500,
+      "offsetY": -80,
+      "rotation": 6,
+      "date": "2026",
+      "problem": "I wanted a way to show my projects and personality in something people could actually explore, not just scroll past.",
+      "solution": "I built this interactive desk-style portfolio with Astro, React, Tailwind, and motion-driven UI details. Instead of a standard gallery, it lets people move through my work like a small world of notes, projects, drawings, and stories.",
+      "stack": ["Typescript", "React 19", "astro", "vercel", "Tailwind CSS"],
+      "githubUrl": "https://github.com/JWang5/portfolio"
+    },
+    {
+      "id": "itinerary-check-in",
+      "type": "polaroid",
+      "title": "Echo — an App for fandom",
+      "image": "images/itinerary.png",
+      "backgroundColor": "#E3F8C1",
+      "rotation": -5,
+      "offsetX": 350,
+      "offsetY": -120,
+      "date": "2025",
+      "problem": "Fans needed one easy place to discover memorable filming locations and share the memories tied to them.",
+      "solution": "I designed an app that collects shooting locations, lets fans check in at each place, post their experiences and memories, share them with each other, and build route plans to organize the trip.",
+      "stack": [
+        "React Native",
+        "TypeScript",
+        "EXPO",
+        "Zustand",
+        "supabase",
+        "cloudflare workers"
+      ],
+      "githubUrl": "https://github.com/JWang5/itinerary-check-in"
+    },
+    {
+      "id": "token-converter",
+      "type": "polaroid",
+      "title": "Token Tailwind Converter",
+      "coverImage": "images/token-converter.png",
+      "image": "images/token-converter.gif",
+      "backgroundColor": "#fff2dc",
+      "offsetX": 500,
+      "offsetY": -200,
+      "rotation": 3,
+      "date": "2026",
+      "problem": "There is a gap between design tokens as a source of truth and turning them into usable CSS or Tailwind utility classes for developers.",
+      "solution": "Built a lightweight converter that turns design tokens, for example from Token Studio, into CSS variables and Tailwind-ready variables that can be used directly in utility classes. It also includes a web preview for reviewing the converted values and supports renaming Tailwind variables to match project requirements.",
+      "stack": ["TypeScript", "React 19", "Tailwind CSS", "Vite"],
+      "githubUrl": "https://github.com/JWang5/token-tailwind-converter"
+    }
+  ],
+  "receipt": {
+    "type": "receipt",
+    "title": "Jiayi Wang",
+    "subtitle": "127.0.0.1 - LOCALHOST",
+    "items": [
+      { "name": "TypeScript", "price": "$15.00", "bold": true },
+      { "name": "Angular", "price": "$15.00", "bold": true },
+      { "name": "React", "price": "$13.00", "bold": false },
+      { "name": "React Native", "price": "$10.00", "bold": false },
+      { "name": "Java", "price": "$7.00", "bold": false },
+      { "name": "Python", "price": "$6.00", "bold": false },
+      { "name": "Docker", "price": "$8.00", "bold": false },
+      { "name": "AWS", "price": "$6.00", "bold": false },
+      { "name": "Figma", "price": "$12.00", "bold": false },
+      { "name": "ECharts", "price": "$10.00", "bold": false }
+    ],
+    "total": "???",
+    "footer": "Thank you for visiting!",
+    "offsetX": -500,
+    "offsetY": 180,
+    "rotation": 1
+  },
+  "journey": [
+    {
+      "id": "edu-1",
+      "type": "diploma",
+      "title": "B.S. Software Engineering",
+      "institution": "University of Hamburg",
+      "year": "2016 - 2020",
+      "offsetX": 900,
+      "offsetY": -180,
+      "rotation": 4
+    },
+    {
+      "id": "edu-2",
+      "type": "diploma",
+      "title": "M.S. Media Informatics",
+      "institution": "University of Lübeck",
+      "year": "2020 - 2023",
+      "offsetX": 800,
+      "offsetY": -80,
+      "rotation": -4
+    },
+    {
+      "id": "career-1",
+      "type": "id-badge",
+      "title": "Software Developer (Working Student)",
+      "organization": "iteratec GmbH",
+      "year": "2018 - 2020",
+      "offsetX": 1100,
+      "offsetY": 100,
+      "rotation": 6,
+      "work": [
+        "I built a web app for measuring website performance and got an early feel for how product thinking shows up in frontend work.",
+        "I also worked on an Android app for the Loomo robot and contributed to sensor-board firmware, which gave me my first taste of software and hardware working together."
+      ]
+    },
+    {
+      "id": "career-2",
+      "type": "id-badge",
+      "title": "Software Developer (Working Student)",
+      "organization": "Capgemini SE",
+      "year": "2021 - 2023",
+      "offsetX": 1400,
+      "offsetY": -80,
+      "rotation": -2,
+      "work": [
+        "I worked on an event planning tool, with a focus on responsive, component-based UI work in React.",
+        "I also helped build a digital office assistant for the web, with a strong focus on UX and AWS integrations."
+      ]
+    },
+    {
+      "id": "career-3",
+      "type": "offer-letter",
+      "title": "Software Developer",
+      "organization": "Stulz Digital Solutions GmbH",
+      "year": "2023 - Present",
+      "offsetX": 1750,
+      "offsetY": 0,
+      "rotation": 0,
+      "work": [
+        "A big part of my work at SDS has been designing and building an Angular frontend with an interactive 3D dashboard, which has pushed me to think carefully about both the technical requirements and the overall user experience.",
+        "One of the most interesting challenges is wiring very different parts of the workflow together: from commissioning devices, to building the floor plan from scratch, to visualizing and monitoring the whole facility in a way that still feels intuitive.",
+        "I also build web interfaces for aggregating and visualizing hardware data in Angular, which means turning a lot of technical information into something people can actually read and work with.",
+        "What I enjoy most about it is shaping all of that into a smooth working path, so the product can handle a lot of complexity behind the scenes while still feeling clear, user-friendly, and calm to use."
+      ]
+    }
+  ],
+  "skillCard": {
+    "type": "skill-card",
+    "offsetX": -500,
+    "offsetY": -230,
+    "rotation": -1
+  },
+  "pencil": {
+    "type": "pencil",
+    "offsetX": -60,
+    "offsetY": 150
+  }
+}

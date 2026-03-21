@@ -1,0 +1,53 @@
+---
+import "../styles/global.scss";
+import spaceGrotesk400 from "@fontsource/space-grotesk/files/space-grotesk-latin-400-normal.woff2?url";
+import spaceGrotesk700 from "@fontsource/space-grotesk/files/space-grotesk-latin-700-normal.woff2?url";
+import courierPrime400 from "@fontsource/courier-prime/files/courier-prime-latin-400-normal.woff2?url";
+import courierPrime700 from "@fontsource/courier-prime/files/courier-prime-latin-700-normal.woff2?url";
+import caveat700 from "@fontsource/caveat/files/caveat-latin-700-normal.woff2?url";
+import blackOpsOne400 from "@fontsource/black-ops-one/files/black-ops-one-latin-400-normal.woff2?url";
+import SiteHeader from "./SiteHeader.astro";
+import SpeedInsights from "@vercel/speed-insights/astro";
+import { ClientRouter } from "astro:transitions";
+
+type ActivePage = "desk" | "projects" | "about";
+
+interface Props {
+  title: string;
+  description: string;
+  activePage?: ActivePage;
+  fixedHeader?: boolean;
+  showHeader?: boolean;
+}
+
+const {
+  title,
+  description,
+  activePage = "desk",
+  fixedHeader = false,
+  showHeader = true,
+} = Astro.props;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="preload" href={spaceGrotesk400} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={spaceGrotesk700} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={courierPrime400} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={courierPrime700} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={caveat700} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={blackOpsOne400} as="font" type="font/woff2" crossorigin />
+    <ClientRouter />
+  </head>
+  <body>
+    <div id="site-shell">
+      {showHeader && <SiteHeader activePage={activePage} fixed={fixedHeader} transition:persist/>}
+      <slot />
+      <SpeedInsights />
+    </div>
+  </body>
+</html>
