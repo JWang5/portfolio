@@ -6,6 +6,7 @@ export interface JourneyItem {
   title: string;
   institution?: string;
   organization?: string;
+  work?: string[];
   year: string;
   offsetX: number;
   offsetY: number;

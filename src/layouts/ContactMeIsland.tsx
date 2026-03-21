@@ -36,7 +36,7 @@ export default function ContactMeIsland() {
     <div className="relative" ref={containerRef}>
       <button
         onClick={() => setIsModalOpen((open) => !open)}
-        className="bg-sticky text-ink font-bold py-2 px-6 rounded-full hover:scale-105 transition-transform"
+        className="rounded-full bg-sticky px-3 py-2 font-sans text-xs font-semibold text-ink transition-transform hover:scale-105 md:px-6 md:py-2 md:text-base md:font-bold"
       >
         Contact Me
       </button>

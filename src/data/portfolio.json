@@ -16,46 +16,30 @@
     {
       "id": "portfolio-v1",
       "type": "polaroid",
-      "title": "Portfolio v1",
-      "image": "https://images.unsplash.com/photo-1549692520-acc6669e2f0c?q=80&w=400&h=400&auto=format&fit=crop",
+      "title": "Portfolio",
+      "image": "images/portfolio.png",
+      "backgroundColor": "#ffffff",
       "offsetX": 500,
       "offsetY": -80,
       "rotation": 6,
-      "date": "2022",
-      "problem": "I needed a way to showcase my work, but didn't want a boring grid layout.",
-      "solution": "Built a clean, responsive React SPA using standard patterns. While it lacked personality, it proved I could ship a solid frontend application.",
-      "stack": ["Typescript", "React 19", "astro", "vercel", "Tailwind CSS"],
-      "liveDemoUrl": "https://example.com",
-      "githubUrl": "https://github.com/JWang5/portfolio"
-    },
-    {
-      "id": "token-converter",
-      "type": "polaroid",
-      "title": "Token Tailwind Converter",
-      "coverImage": "images/token-converter.png",
-      "image": "images/token-converter.gif",
-      "backgroundColor": "#fff2dc",
-      "offsetX": 350,
-      "offsetY": -120,
-      "rotation": -5,
       "date": "2026",
-      "problem": "Design tokens lived in a separate source of truth, and manually syncing them with Tailwind theme config was error-prone and slow.",
-      "solution": "Built a lightweight converter that imports design token JSON, maps colors/spacings to Tailwind theme, and exports a ready-to-use Tailwind config file with live preview.",
-      "stack": ["TypeScript", "React 19", "Tailwind CSS", "Vite"],
-      "githubUrl": "https://github.com/JWang5/token-tailwind-converter"
+      "problem": "I wanted a way to show my projects and personality in something people could actually explore, not just scroll past.",
+      "solution": "I built this interactive desk-style portfolio with Astro, React, Tailwind, and motion-driven UI details. Instead of a standard gallery, it lets people move through my work like a small world of notes, projects, drawings, and stories.",
+      "stack": ["Typescript", "React 19", "astro", "vercel", "Tailwind CSS"],
+      "githubUrl": "https://github.com/JWang5/portfolio"
     },
     {
       "id": "itinerary-check-in",
       "type": "polaroid",
-      "title": "Itinerary Check-In APP",
+      "title": "Echo — an App for fandom",
       "image": "images/itinerary.png",
       "backgroundColor": "#E3F8C1",
-      "offsetX": 500,
-      "offsetY": -200,
-      "rotation": 3,
+      "rotation": -5,
+      "offsetX": 350,
+      "offsetY": -120,
       "date": "2025",
-      "problem": "Design tokens lived in a separate source of truth, and manually syncing them with Tailwind theme config was error-prone and slow.",
-      "solution": "Built a lightweight converter that imports design token JSON, maps colors/spacings to Tailwind theme, and exports a ready-to-use Tailwind config file with live preview.",
+      "problem": "Fans needed one easy place to discover memorable filming locations and share the memories tied to them.",
+      "solution": "I designed an app that collects shooting locations, lets fans check in at each place, post their experiences and memories, share them with each other, and build route plans to organize the trip.",
       "stack": [
         "React Native",
         "TypeScript",
@@ -67,19 +51,20 @@
       "githubUrl": "https://github.com/JWang5/itinerary-check-in"
     },
     {
-      "id": "saas-dash",
+      "id": "token-converter",
       "type": "polaroid",
-      "title": "SaaS Dashboard",
-      "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=400&h=400&auto=format&fit=crop",
-      "offsetX": 380,
-      "offsetY": -250,
-      "rotation": -2,
-      "date": "2023",
-      "problem": "Handling thousands of data points rendering in real-time caused performance bottlenecks and jittery UI updates.",
-      "solution": "Optimized the React component lifecycle and migrated the heavy metrics graphs to a canvas-based rendering approach, solving the FPS drops completely.",
-      "stack": ["React", "TypeScript", "Canvas API", "Tailwind CSS"],
-      "liveDemoUrl": "https://example.com/demo",
-      "githubUrl": "https://github.com/example/saas-dash"
+      "title": "Token Tailwind Converter",
+      "coverImage": "images/token-converter.png",
+      "image": "images/token-converter.gif",
+      "backgroundColor": "#fff2dc",
+      "offsetX": 500,
+      "offsetY": -200,
+      "rotation": 3,
+      "date": "2026",
+      "problem": "There is a gap between design tokens as a source of truth and turning them into usable CSS or Tailwind utility classes for developers.",
+      "solution": "Built a lightweight converter that turns design tokens, for example from Token Studio, into CSS variables and Tailwind-ready variables that can be used directly in utility classes. It also includes a web preview for reviewing the converted values and supports renaming Tailwind variables to match project requirements.",
+      "stack": ["TypeScript", "React 19", "Tailwind CSS", "Vite"],
+      "githubUrl": "https://github.com/JWang5/token-tailwind-converter"
     }
   ],
   "receipt": {
@@ -128,22 +113,30 @@
     {
       "id": "career-1",
       "type": "id-badge",
-      "title": "Software Developer Working Student",
+      "title": "Software Developer (Working Student)",
       "organization": "iteratec GmbH",
       "year": "2018 - 2020",
       "offsetX": 1100,
       "offsetY": 100,
-      "rotation": 6
+      "rotation": 6,
+      "work": [
+        "I built a web app for measuring website performance and got an early feel for how product thinking shows up in frontend work.",
+        "I also worked on an Android app for the Loomo robot and contributed to sensor-board firmware, which gave me my first taste of software and hardware working together."
+      ]
     },
     {
       "id": "career-2",
       "type": "id-badge",
-      "title": "Software Developer Working Student",
+      "title": "Software Developer (Working Student)",
       "organization": "Capgemini SE",
       "year": "2021 - 2023",
       "offsetX": 1400,
       "offsetY": -80,
-      "rotation": -2
+      "rotation": -2,
+      "work": [
+        "I worked on an event planning tool, with a focus on responsive, component-based UI work in React.",
+        "I also helped build a digital office assistant for the web, with a strong focus on UX and AWS integrations."
+      ]
     },
     {
       "id": "career-3",
@@ -153,7 +146,13 @@
       "year": "2023 - Present",
       "offsetX": 1750,
       "offsetY": 0,
-      "rotation": 0
+      "rotation": 0,
+      "work": [
+        "A big part of my work at SDS has been designing and building an Angular frontend with an interactive 3D dashboard, which has pushed me to think carefully about both the technical requirements and the overall user experience.",
+        "One of the most interesting challenges is wiring very different parts of the workflow together: from commissioning devices, to building the floor plan from scratch, to visualizing and monitoring the whole facility in a way that still feels intuitive.",
+        "I also build web interfaces for aggregating and visualizing hardware data in Angular, which means turning a lot of technical information into something people can actually read and work with.",
+        "What I enjoy most about it is shaping all of that into a smooth working path, so the product can handle a lot of complexity behind the scenes while still feeling clear, user-friendly, and calm to use."
+      ]
     }
   ],
   "skillCard": {
