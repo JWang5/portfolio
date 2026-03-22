@@ -60,7 +60,7 @@ export default function BusinessCardModal({ isOpen }: BusinessCardModalProps) {
                 type="button"
               >
                 <IconBrandLinkedin size={16} className="text-current" />
-                <span>Linkedin</span>
+                <span>LinkedIn</span>
               </button>
             </div>
           </div>
