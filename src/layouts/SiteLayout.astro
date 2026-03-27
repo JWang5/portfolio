@@ -47,6 +47,9 @@ const {
     <div id="site-shell">
       {showHeader && <SiteHeader activePage={activePage} fixed={fixedHeader} transition:animate="none" />}
       <slot />
+      <footer class="py-4 text-center font-sans text-xs text-muted">
+        &copy; {new Date().getFullYear()} Jiayi Wang. All rights reserved.
+      </footer>
       <SpeedInsights />
     </div>
   </body>
